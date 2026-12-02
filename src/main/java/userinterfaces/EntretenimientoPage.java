@@ -368,6 +368,8 @@ public class EntretenimientoPage {
       Target.the("Texto Abrir").located(By.xpath("//*[@text='ABRIR']"));
   public static final Target TXT_INSTALAR =
           Target.the("Texto Abrir").located(By.xpath("//*[@text='INSTALAR']"));
+  public static final Target TXT_ACTUALIZAR =
+          Target.the("Texto actualizar").located(By.xpath("//*[@text='ACTUALIZAR']"));
   public static final Target TXT_BIENVENIDO =
       Target.the("Texto ¡Bienvenido al nuevo Claro música!")
           .located(By.xpath("//*[@text='¡Bienvenido al nuevo Claro música!']"));

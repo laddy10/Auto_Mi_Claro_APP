@@ -20,6 +20,8 @@ import java.util.List;
 import models.User;
 import net.serenitybdd.core.pages.WebElementFacade;
 import net.serenitybdd.screenplay.actions.Click;
+import org.openqa.selenium.support.ui.Wait;
+import tasks.Comunes.ValidarComprobanteTransaccion;
 import tasks.MediosDePagos.Bancolombia;
 import tasks.MediosDePagos.PSEPagaTuFactura;
 import tasks.MediosDePagos.SeleccionarNumero;
@@ -592,5 +594,53 @@ public class PagosYConsultasDefinitions {
   @Entonces("DESACTIVA ROAMING ACTIVO")
   public void desactivarRoamingActivo() {
     theActorInTheSpotlight().attemptsTo(DesactivarRoamingActivo.desactivarRoamingActivo());
+  }
+
+  @Y("^INGRESA A ESCUDO CLARO$")
+  public void ingresaEscudoClaro() {
+    final String paso = "Menu Pagos y consultas";
+    theActorInTheSpotlight().attemptsTo(
+            ScrollHastaTexto.conTexto(ESCUDO_CLARO),
+            ClickTextoQueContengaX.elTextoContiene(ESCUDO_CLARO),
+            WaitFor.aTime(8000));
+    EvidenciaUtils.registrarCaptura(paso);
+  }
+
+  @Entonces("ACTIVA ESCUDO CLARO")
+  public void activaEscudoClaro() {
+    theActorInTheSpotlight().attemptsTo(ActivarEscudoClaro.activarEscudoClaro());
+  }
+
+  @Y("VALIDA OTP")
+  public void validaOtp() {
+    theActorInTheSpotlight()
+            .attemptsTo(ValidarOTP.validarOTP());
+  }
+
+  @Entonces("DESACTIVA ESCUDO CLARO")
+  public void desactivaEscudoClaro() {
+    theActorInTheSpotlight().attemptsTo(DesactivarEscudoClaro.desactivarEscudoClaro());
+  }
+
+  @Entonces("CONFIRMA ACTIVACION DEL SERVICIO")
+  public void confirmaActivacion() {
+    theActorInTheSpotlight()
+            .attemptsTo(
+            ValidarComprobanteTransaccion.conTitulo("Tu servicio se activó con éxito")
+                    .conProducto("Escudo Estandar")
+                    .conPagoTotal("$ 4.000")
+                    .conMetodoPago("Cargo a la factura Claro")
+    );
+  }
+
+  @Entonces("CONFIRMA DESACTIVACION DEL SERVICIO")
+  public void confirmaDesactivacion() {
+    theActorInTheSpotlight()
+            .attemptsTo(
+                    ValidarComprobanteTransaccion.conTitulo("Tu servicio se activó con éxito")
+                            .conProducto("Escudo Estandar")
+                            .conPagoTotal("$ 4.000")
+                            .conMetodoPago("Cargo a la factura Claro")
+            );
   }
 }

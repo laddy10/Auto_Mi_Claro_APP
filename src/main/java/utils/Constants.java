@@ -142,6 +142,8 @@ public class Constants {
       "Segundos para llamar a cualquier operador móvil o fijo nacional.";
   public static final String SMS = "SMS";
   public static final String HAZLO_TODO_EN_LINEA = "Hazlo todo en línea";
+  public static final String ESCUDO_CLARO = "Escudo Claro";
+  public static final String CANCELAR_SERVICIO = "Cancelar servicio";
 
   // Constantes para validaciones del plan móvil
   public static final String LARGA_DISTANCIA_INTERNACIONAL = "Larga Distancia Internacional";

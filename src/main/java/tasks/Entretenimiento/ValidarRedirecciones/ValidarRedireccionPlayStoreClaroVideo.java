@@ -39,8 +39,10 @@ public class ValidarRedireccionPlayStoreClaroVideo implements Task {
     } else if (isVisible(actor, TXT_INSTALAR)) {
     actor.attemptsTo(ValidarTexto.validarTexto("Instalar"),
             ClickTextoQueContengaX.elTextoContiene("Instalar"));
-  }
-
+  } else if (isVisible(actor, TXT_ACTUALIZAR)) {
+    actor.attemptsTo(ValidarTexto.validarTexto("ACTUALIZAR"),
+            ClickTextoQueContengaX.elTextoContiene("ACTUALIZAR"));
+    }
     EvidenciaUtils.registrarCaptura(paso);
   }
 

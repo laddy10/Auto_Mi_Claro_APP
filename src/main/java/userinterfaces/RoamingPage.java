@@ -31,4 +31,5 @@ public class RoamingPage {
 
     public static final Target BTN_DESACTIVAR = Target.the("Botón Desactivar")
             .located(By.xpath("//android.widget.Button[@text=\"Desactivar\"]"));
+
 }
