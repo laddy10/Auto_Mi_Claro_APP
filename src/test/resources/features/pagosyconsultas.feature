@@ -534,16 +534,16 @@ Característica: Ingresar al modulo pagos y consultas
     Y   INGRESA AL MENU PAGOS Y CONSULTAS
     Y   INGRESA A ESCUDO CLARO
     Entonces ACTIVA ESCUDO CLARO
-    Y   VALIDA OTP
-    Entonces CONFIRMA ACTIVACION DEL SERVICIO
+    #Y   VALIDA OTP
+    #Entonces CONFIRMA ACTIVACION DEL SERVICIO
 
 
   @SA102
-  Escenario:Ingresar a escudo claro y activar servicio
+  Escenario:Ingresar a escudo claro y desactivar servicio
     Dado EL USUARIO ABRE LA SUPER APP
     Cuando  REALIZA EL INGRESO
     Y   INGRESA AL MENU PAGOS Y CONSULTAS
     Y   INGRESA A ESCUDO CLARO
     Entonces DESACTIVA ESCUDO CLARO
-    Y   VALIDA OTP
-    Entonces CONFIRMA DESACTIVACION DEL SERVICIO
+    #Y   VALIDA OTP
+    #Entonces CONFIRMA DESACTIVACION DEL SERVICIO

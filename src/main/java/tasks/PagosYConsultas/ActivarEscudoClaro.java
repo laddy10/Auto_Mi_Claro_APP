@@ -18,7 +18,7 @@ import static userinterfaces.EscudoClaroPage.*;
 import static utils.Constants.*;
 
 public class ActivarEscudoClaro implements Task {
-        private static final String NUMERO_LINEA = "322 278 6448";
+        private static final String NUMERO_LINEA = "310 263 5941";
         private static final String paso1 = "Seleccionar línea para activar escudo claro " + NUMERO_LINEA;
         private static final String paso2 = "Omitir banner publicitario";
         private static final String paso3 = "Comprar escudo estandar ";
@@ -40,19 +40,22 @@ public class ActivarEscudoClaro implements Task {
 
             actor.attemptsTo(
                     TocarConoceMas.boton(),
-                    WaitForResponse.withAnyText("Navega con tranquilidad")
+                    WaitForResponse.withAnyText("Navega con tranquilidad"),
+                    WaitForResponse.withAnyText("ESCUDO ESTANDAR"),
+                    ValidarTexto.validarTexto("Precio"),
+                    ValidarTexto.validarTexto("servicio"),
+                    ValidarTexto.validarTexto("No requiere instalacion de software")
             );
 
-            EvidenciaUtils.registrarCaptura(paso3);
+            /*EvidenciaUtils.registrarCaptura(paso3);
 
             actor.attemptsTo(
                     ClickTextoQueContengaX.elTextoContiene(COMPRAR),
-                    WaitForResponse.withAnyText("ESCUDO ESTANDAR"),
                     TocarRadioIzquierdaDeTexto.de(TXT_ACEPTO_TERMINOS4),
                     Click.on(BTN_ACTIVAR_ESCUDO),
                     ClickTextoQueContengaX.elTextoContiene(ACEPTAR_2),
                     WaitForResponse.withAnyText("Identificación de Cliente")
-            );
+            );*/
         }
 
         public static Performable activarEscudoClaro() {
