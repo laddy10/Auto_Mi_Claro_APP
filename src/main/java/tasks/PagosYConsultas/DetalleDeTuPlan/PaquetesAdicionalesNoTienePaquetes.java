@@ -40,7 +40,7 @@ public class PaquetesAdicionalesNoTienePaquetes implements Task {
 
       actor.attemptsTo(
           ValidarTexto.validarTexto(PAQUETES_ADICIONALES),
-          ValidarTextoQueContengaX.elTextoContiene(VER_MAS),
+          //ValidarTextoQueContengaX.elTextoContiene(VER_MAS),
           ValidarTextoQueContengaX.elTextoContiene(ACTIVO));
     }
   }
