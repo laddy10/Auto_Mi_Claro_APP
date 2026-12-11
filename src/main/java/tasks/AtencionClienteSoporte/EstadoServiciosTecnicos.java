@@ -46,7 +46,7 @@ public class EstadoServiciosTecnicos implements Task {
       AndroidObject.scrollCorto2(actor, user.getNumero() + " " + VER_DETALLE);
 
       actor.attemptsTo(
-          ClickTextoQueContengaX.elTextoContiene(user.getNumero()),
+          ClickTextoQueContengaX.elTextoContiene(user.getNumero() + " " + VER_DETALLE),
           WaitForResponse.withText(ORDENES_DE_SERVICIO));
     }
 

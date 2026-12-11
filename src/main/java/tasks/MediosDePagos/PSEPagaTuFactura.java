@@ -1,7 +1,9 @@
 package tasks.MediosDePagos;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
+import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 import static userinterfaces.MediosPagoPage.*;
+import static userinterfaces.PagosyConsultasPrePage.BTN_CERRAR_POPUP;
 import static utils.Constants.*;
 
 import interactions.Click.ClickTextoQueContengaX;
@@ -11,14 +13,22 @@ import interactions.validations.ValidarTexto;
 import interactions.wait.WaitElement;
 import interactions.wait.WaitFor;
 import interactions.wait.WaitForResponse;
+import io.appium.java_client.MobileBy;
+import io.appium.java_client.android.AndroidDriver;
 import models.User;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
+import net.serenitybdd.screenplay.questions.Presence;
+import net.serenitybdd.screenplay.targets.Target;
+import org.openqa.selenium.By;
+import utils.AndroidObject;
 import utils.EvidenciaUtils;
 import utils.TestDataProvider;
+
+import java.util.concurrent.TimeUnit;
 
 public class PSEPagaTuFactura implements Task {
 
@@ -41,9 +51,9 @@ public class PSEPagaTuFactura implements Task {
         Enter.theValue(user.getEmail()).into(TXT_ESCRIBE_CORREO_PSE),
         Scroll.scrollUnaVista(),
         ClickTextoQueContengaX.elTextoContiene(IR_A_PSE),
-        WaitForResponse.withText(PAGOS_EN_LINEA),
-        ValidarTexto.validarTexto(PAGOS_EN_LINEA));
-  }
+            WaitForResponse.withText(PAGOS_EN_LINEA),
+            ValidarTexto.validarTexto(PAGOS_EN_LINEA));
+    }
 
   public static Performable validarRedireccionPSEPagaTuFactura() {
     return instrumented(PSEPagaTuFactura.class);

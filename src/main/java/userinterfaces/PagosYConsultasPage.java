@@ -212,4 +212,10 @@ public class PagosYConsultasPage {
                           By.xpath(
                                   "//android.widget.Button[@resource-id=\"btn_account\" and @text=\"Línea 310 263 9171 Ver detalle\"]"));
 
+  public static final Target BTN_PAQUETES_ADICIONALES =
+          Target.the("Botón paquetes adicionales")
+                  .located(
+                          By.xpath(
+                                  "(//android.widget.TextView[@text=\"Paquetes adicionales\"])[2]"));
+
 }

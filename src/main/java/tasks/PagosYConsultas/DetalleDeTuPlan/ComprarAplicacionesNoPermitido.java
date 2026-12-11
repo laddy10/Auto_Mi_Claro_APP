@@ -6,6 +6,7 @@ import static utils.Constants.*;
 import interactions.Click.ClickTextoQueContengaX;
 import interactions.validations.ValidarTexto;
 import interactions.wait.WaitFor;
+import interactions.wait.WaitForResponse;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
@@ -27,6 +28,7 @@ public class ComprarAplicacionesNoPermitido implements Task {
 
     // VALIDAR MENSAJE DE ERROR
     actor.attemptsTo(
+            WaitForResponse.withAnyText(TU_PLAN_NO_INCLUYE_ESTA_FUNCIONALIDAD),
         ValidarTexto.validarTexto(TU_PLAN_NO_INCLUYE_ESTA_FUNCIONALIDAD),
         ValidarTexto.validarTexto(ACEPTAR_2));
 

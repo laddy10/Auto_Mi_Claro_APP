@@ -56,7 +56,7 @@ public class ConstantsPaquetes {
   public static final String TODO_INCLUIDO_7DIAS_10GB =
       "Este paquete incluye 10GB+ Minutos y SMS ilimitados todo destino, No incluye redes sociales. Vig 7 dias";
   public static final String TODO_INCLUIDO_15DIAS_20GB =
-      "Paquete 15 Dias, minutos Ilimitados, mensajes Ilimitados, 20GB de navegacion, No incluye redes, Prime Video Móvil + Win Sports";
+      "Paquete 15 dias, minutos y mensajes ilimitados, 20 GB de navegacion, WhatsApp, Facebook y X No incluidos. Prime Video Movil y Win sports consumen datos del paquete.";
   public static final String TODO_INCLUIDO_15DIAS_20GB_SIN_REDES =
       "Paquete 15 dias, minutos y mensajes ilimitados, 20 GB de navegacion, WhatsApp, Facebook y X No incluidos. Prime Video Movil y Win sports consumen datos del paquete.";
   public static final String TODO_INCLUIDO_30DIAS_30GB =
@@ -71,11 +71,11 @@ public class ConstantsPaquetes {
       "Paquete 30 Dias, minutos Ilimitados, mensajes Ilimitados, 30GB de navegacion, No incluye redes, Prime Video Móvil + Win Sports";
 
   // PAQUETES DE DATOS
-  public static final String NAVEGACION_ILIMITADA_2H = "Navegación ilimitada, Vigencia 2 horas";
+  public static final String NAVEGACION_ILIMITADA_2H = "Paquete 2 horas, Ilimitado en navegacion.";
   public static final String NAVEGACION_200MB_1DIA =
-      "Navegación 200MB +WhatsApp sin descontar de la capacidad incluida, vigencia 1 dia.";
+      "Paquete 1 dia, 200 MB de navegacion, WhatsApp incluido.";
   public static final String NAVEGACION_400MB_1DIA =
-      "Navegación 400MB+WhatsApp, Facebook y Twitter sin descontar de la capacidad incluida, Vigencia 1 dia";
+      "Paquete 1 dia, 400 MB de navegacion, WhatsApp, Facebook y X incluidos.";
   public static final String NAVEGACION_800MB_3DIAS =
       "Navegación 800MB+WhatsApp, Facebook y Twitter sin descontar de la capacidad incluida, Vigencia 3 Días";
   public static final String NAVEGACION_2GB_7DIAS =

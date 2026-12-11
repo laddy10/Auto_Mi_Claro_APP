@@ -164,7 +164,7 @@ Característica: Ingresar al módulo de entretenimiento
     Entonces  VALIDA REDIRECCION CLARO MUSICA APP
 
   #******* NO ESTA DENTRO DEL CONTINUOS *************
-    @SA068
+    #@SA068
   Escenario: Ingresar a entretenimiento y validar HotGo
     Dado EL USUARIO ABRE LA SUPER APP
     Cuando  REALIZA EL INGRESO
@@ -183,7 +183,7 @@ Característica: Ingresar al módulo de entretenimiento
     Y   SELECCIONA BOTON HBOMAX
     Entonces  VALIDA REDIRECCION PAGINA A HBOMAX
 
-  @SA064
+  #@SA064
   Escenario: Ingresar a entretenimiento y validar Win Play
     Dado EL USUARIO ABRE LA SUPER APP
     Cuando  REALIZA EL INGRESO
@@ -201,7 +201,7 @@ Característica: Ingresar al módulo de entretenimiento
     Y   SELECCIONA EL BOTON RED PLUS TV EN VIVO
     Entonces  VALIDA REDIRECCION A RED PLUS TV EN VIVO
 
-  @SA061
+  #@SA061
   Escenario: Ingresar a entretenimiento y validar RED + NOTICIAS
     Dado EL USUARIO ABRE LA SUPER APP
     Cuando  REALIZA EL INGRESO

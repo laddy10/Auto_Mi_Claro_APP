@@ -142,6 +142,8 @@ public class Constants {
       "Segundos para llamar a cualquier operador móvil o fijo nacional.";
   public static final String SMS = "SMS";
   public static final String HAZLO_TODO_EN_LINEA = "Hazlo todo en línea";
+  public static final String ESCUDO_CLARO = "Escudo Claro";
+  public static final String CANCELAR_SERVICIO = "Cancelar servicio";
 
   // Constantes para validaciones del plan móvil
   public static final String LARGA_DISTANCIA_INTERNACIONAL = "Larga Distancia Internacional";
@@ -595,6 +597,10 @@ public class Constants {
   public static final String $8900 = "$ 8.900";
   public static final String ACTIVAR_PAQUETE = "Activar Paquete";
   public static final String PAQUETE_ACTIVADO = "Tu paquete ha sido activado con éxito";
+  public static final String PAQUETE_ACTIVADO2 = "El servicio de Roaming internacional ha sido activado con éxito";
+  public static final String NO_GRACIAS = "No, gracias";
+  public static final String ACTIVAR_POR_TIEMPO_DEFINIDO = "Activar con fecha límite";
+  public static final String ELIGE_FECHA = "ELIGE LA FECHA FINAL DE COBERTURA PRUEBA";
 
   // ENTRETENIMIENTO
 
@@ -803,7 +809,7 @@ public class Constants {
   public static final String INGRESO_BANCO1 =
       "Bienvenido a nuestro nuevo portal de pagos de servicios electrónicos.";
   public static final String IR_A_CINE = "Ir a cine";
-  public static final String PAGOS_EN_LINEA = "Pagos en Línea y PSE";
+  public static final String PAGOS_EN_LINEA = "Pagos PSE Davivienda";
 
 
   // Constantes paquete navegación y transacción tarjeta crédito
