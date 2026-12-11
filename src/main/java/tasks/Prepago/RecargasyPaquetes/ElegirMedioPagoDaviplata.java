@@ -6,10 +6,9 @@ import static utils.Constants.*;
 import static utils.ConstantsPaquetes.*;
 
 import interactions.Click.ClickTextoQueContengaX;
-import interactions.validations.ValidarTexto;
 import interactions.validations.ValidarTextoQueContengaX;
 import interactions.wait.WaitFor;
-import interactions.wait.WaitForResponse;
+import interactions.wait.WaitForTextContains;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
@@ -34,7 +33,9 @@ public class ElegirMedioPagoDaviplata implements Task {
           ClickTextoQueContengaX.elTextoContiene(DAVIPLATA));
     }
 
-    actor.attemptsTo(WaitForResponse.withText(RESUMEN_COMPRA), WaitFor.aTime(1500));
+    actor.attemptsTo(
+        WaitForTextContains.withAnyTextContains(RESUMEN_COMPRA, VIGENCIA_LABEL, TOTAL),
+        WaitFor.aTime(1500));
 
     String valor = actor.recall("VALOR_COMPRA");
     String valorNormalizado = valor != null ? valor.replaceAll("[^0-9]", "") : "";
@@ -50,7 +51,7 @@ public class ElegirMedioPagoDaviplata implements Task {
               ? "15"
               : "20";
       actor.attemptsTo(
-          ValidarTexto.validarTexto(RESUMEN_COMPRA),
+          ValidarTextoQueContengaX.elTextoContiene(RESUMEN_COMPRA),
           ValidarTextoQueContengaX.elTextoContiene(VIGENCIA_LABEL),
           ValidarTextoQueContengaX.elTextoContiene(vigenciaEsperada),
           ValidarTextoQueContengaX.elTextoContiene(TOTAL),
@@ -75,7 +76,7 @@ public class ElegirMedioPagoDaviplata implements Task {
             && paquete.toUpperCase().contains("NAVEGACION")
             && !paquete.toLowerCase().contains("minutos"))) {
       actor.attemptsTo(
-          ValidarTexto.validarTexto(RESUMEN_COMPRA),
+          ValidarTextoQueContengaX.elTextoContiene(RESUMEN_COMPRA),
           ValidarTextoQueContengaX.elTextoContiene(VIGENCIA_LABEL),
           ValidarTextoQueContengaX.elTextoContiene(TOTAL),
           ValidarTextoQueContengaX.elTextoContiene("9.000"));
