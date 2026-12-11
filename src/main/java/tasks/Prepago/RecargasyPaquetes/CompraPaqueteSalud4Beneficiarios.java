@@ -22,6 +22,7 @@ import utils.AndroidObject;
 import utils.CapturaDePantallaMovil;
 import utils.EvidenciaUtils;
 import utils.FormateadorValor;
+import utils.PaqueteCardHelper;
 
 public class CompraPaqueteSalud4Beneficiarios extends AndroidObject implements Task {
 
@@ -43,11 +44,13 @@ public class CompraPaqueteSalud4Beneficiarios extends AndroidObject implements T
       actor.attemptsTo(ValidarTextoQueContengaX.elTextoContiene("6.500"));
     }
 
-    // 3. Clic en Ver detalle del paquete 3
-    try {
-      actor.attemptsTo(Click.on(LBL_VER_DETALLE_3));
-    } catch (Exception e) {
-      actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(VER_DETALLE_DEL_PAQUETE));
+    // 3. Clic en Ver detalle del paquete Salud en línea ($6.500)
+    if (!PaqueteCardHelper.clicVerDetalleDePaquete(actor, "6.500", "4 beneficiario")) {
+      try {
+        actor.attemptsTo(Click.on(LBL_VER_DETALLE_3));
+      } catch (Exception e) {
+        actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(VER_DETALLE_DEL_PAQUETE));
+      }
     }
 
     actor.attemptsTo(WaitFor.aTime(1000));
@@ -66,16 +69,19 @@ public class CompraPaqueteSalud4Beneficiarios extends AndroidObject implements T
     EvidenciaUtils.registrarCaptura("Detalle paquete salud en línea 4 beneficiarios validado: $6.500 - 30 días");
 
     // 5. Clic en Comprar
-    try {
-      actor.attemptsTo(Click.on(BTN_COMPRAR_3));
-    } catch (Exception e) {
-      actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(COMPRAR));
+    if (!PaqueteCardHelper.clicComprarDePaquete(actor, "4 beneficiario", "6.500")) {
+      try {
+        actor.attemptsTo(Click.on(BTN_COMPRAR_3));
+      } catch (Exception e) {
+        actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(COMPRAR));
+      }
     }
 
     // 6. Esperar pantalla Elegir otro medio de pago
     actor.attemptsTo(
         WaitForResponse.withText(ELEGIR_OTRO_MEDIO_PAGO),
-        WaitFor.aTime(1000));
+        WaitFor.aTime(1000),
+        Scroll.scrollUnaVista());
 
     // 7. Validar precio en pantalla de medio de pago
     try {

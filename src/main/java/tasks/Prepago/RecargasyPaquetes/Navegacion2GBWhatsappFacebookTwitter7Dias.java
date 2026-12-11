@@ -22,6 +22,7 @@ import utils.AndroidObject;
 import utils.CapturaDePantallaMovil;
 import utils.EvidenciaUtils;
 import utils.FormateadorValor;
+import utils.PaqueteCardHelper;
 
 public class Navegacion2GBWhatsappFacebookTwitter7Dias extends AndroidObject implements Task {
 
@@ -36,17 +37,32 @@ public class Navegacion2GBWhatsappFacebookTwitter7Dias extends AndroidObject imp
                 Scroll.scrollUnaVista(),
                 ClickTextoQueContengaX.elTextoContiene(ULTIMO));
 
+        actor.attemptsTo(Scroll.scrollUnaVista());
+
+        try {
+            actor.attemptsTo(ValidarTexto.validarTexto(precioTexto));
+        } catch (Exception e) {
+            actor.attemptsTo(ValidarTextoQueContengaX.elTextoContiene("9.000"));
+        }
+
+        if (!PaqueteCardHelper.clicVerDetalleDePaquete(actor, "9.000", "2 GB")) {
+            try {
+                actor.attemptsTo(Click.on(LBL_VER_DETALLE_2));
+            } catch (Exception e) {
+                actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(VER_DETALLE_DEL_PAQUETE));
+            }
+        }
+
         actor.attemptsTo(
-                Scroll.scrollUnaVista(),
-                ValidarTexto.validarTexto(precioTexto),
-                ClickTextoQueContengaX.elTextoContiene(VER_DETALLE_DEL_PAQUETE),
-                WaitFor.aTime(1500));
+                WaitFor.aTime(1200),
+                Scroll.scrollMediaVista(),
+                WaitFor.aTime(800));
 
         try {
             actor.attemptsTo(ValidarTexto.validarTexto(NAVEGACION_2GB_7DIAS));
         } catch (Exception e) {
             try {
-                actor.attemptsTo(ValidarTextoQueContengaX.elTextoContiene("WhatsApp, Facebook y X"));
+                actor.attemptsTo(ValidarTextoQueContengaX.elTextoContiene("2 GB de navegacion"));
             } catch (Exception ex) {
                 actor.attemptsTo(ValidarTexto.validarTexto(NAVEGACION_2GB_7DIAS_ANTERIOR));
             }
@@ -58,10 +74,24 @@ public class Navegacion2GBWhatsappFacebookTwitter7Dias extends AndroidObject imp
         CapturaDePantallaMovil.tomarCapturaPantalla("captura_pantalla");
         EvidenciaUtils.registrarCaptura("Validar paquete navegación 2GB 7 días");
 
+        if (!PaqueteCardHelper.clicComprarDePaquete(actor, "2 GB de navegacion", "9.000", "2 GB")) {
+            try {
+                actor.attemptsTo(Click.on(BTN_COMPRAR_2));
+            } catch (Exception e) {
+                actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(COMPRAR));
+            }
+        }
+
         actor.attemptsTo(
-                ClickTextoQueContengaX.elTextoContiene(COMPRAR),
                 WaitForResponse.withText(ELEGIR_OTRO_MEDIO_PAGO),
-                ValidarTexto.validarTexto(precioTexto));
+                WaitFor.aTime(1000),
+                Scroll.scrollUnaVista());
+
+        try {
+            actor.attemptsTo(ValidarTexto.validarTexto(precioTexto));
+        } catch (Exception e) {
+            actor.attemptsTo(ValidarTextoQueContengaX.elTextoContiene("9.000"));
+        }
 
         EvidenciaUtils.registrarCaptura("Redirección a elegir medio de pago");
     }

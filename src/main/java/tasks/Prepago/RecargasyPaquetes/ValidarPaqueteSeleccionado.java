@@ -5,8 +5,10 @@ import static utils.Constants.*;
 
 import interactions.Click.ClickElementByText;
 import interactions.Click.ClickTextoQueContengaX;
+import interactions.Scroll.Scroll;
 import interactions.validations.ValidarTexto;
 import interactions.validations.ValidarTextoQueContengaX;
+import interactions.wait.WaitFor;
 import interactions.wait.WaitForResponse;
 import models.User;
 import net.serenitybdd.screenplay.Actor;
@@ -45,7 +47,9 @@ public class ValidarPaqueteSeleccionado implements Task {
 
     actor.attemptsTo(
         ClickElementByText.clickElementByText(IR_A_PAGAR),
-        WaitForResponse.withText(ELEGIR_OTRO_MEDIO_PAGO));
+        WaitForResponse.withText(ELEGIR_OTRO_MEDIO_PAGO),
+        WaitFor.aTime(1000),
+        Scroll.scrollUnaVista());
   }
 
   public static Performable validarPaquete() {
