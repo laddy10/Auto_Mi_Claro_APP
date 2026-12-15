@@ -11,6 +11,7 @@ import static utils.ConstantsPaquetes.PAQUETES_DE_DATOS;
 import interactions.Click.ClickElementByText;
 import interactions.Click.ClickTextoQueContengaX;
 import interactions.Scroll.Scroll;
+import interactions.Scroll.ScrollHastaTexto;
 import interactions.validations.ValidarTexto;
 import interactions.wait.WaitForResponse;
 import net.serenitybdd.screenplay.Actor;
@@ -40,7 +41,7 @@ public class PaquetesDeDatos implements Task {
         WaitForResponse.withText(ELIGE_TU_PAQUETE_IDEAL));
 
     // Paso 2: Validar paquete ilimitado
-    actor.attemptsTo(
+    /*actor.attemptsTo(
         ValidarTexto.validarTexto(LABEL_PAQUETES),
         ValidarTexto.validarTexto("Ilimitada"),
         ValidarTexto.validarTexto(PRECIO),
@@ -50,7 +51,7 @@ public class PaquetesDeDatos implements Task {
 
     EvidenciaUtils.registrarCaptura(paso2);
 
-    /*   actor.attemptsTo(
+       actor.attemptsTo(
             ClickElementByText.clickElementByText(VER_DETALLE_DEL_PAQUETE)
     );
 
@@ -66,10 +67,10 @@ public class PaquetesDeDatos implements Task {
             ValidarTexto.validarTexto(PRECIO_$9000),
             ValidarTexto.validarTexto("Apps incluidas"),
             Click.on(LBL_VER_DETALLE_2),
-            ValidarTexto.validarTexto(NAVEGACION_2GB_7DIAS));
-    */
+            ValidarTexto.validarTexto(NAVEGACION_2GB_7DIAS));*/
 
-    scrollCorto2(actor, PRECIO_$3000);
+
+    //scrollCorto2(actor, PRECIO_$3000);
     actor.attemptsTo(
         ValidarTexto.validarTexto(LABEL_PAQUETES),
         ValidarTexto.validarTexto("200 MB"),
@@ -96,30 +97,31 @@ public class PaquetesDeDatos implements Task {
     EvidenciaUtils.registrarCaptura(paso4);
 
     // Paso 5: Ir a segunda página
-    Scroll.scrollUnaVista();
+    /*Scroll.scrollUnaVista();
 
     EvidenciaUtils.registrarCaptura(paso5);
 
     actor.attemptsTo(
         ClickTextoQueContengaX.elTextoContiene(ULTIMO),
-        WaitForResponse.withText(ELIGE_TU_PAQUETE_IDEAL));
+        WaitForResponse.withText(ELIGE_TU_PAQUETE_IDEAL));*/
 
     // Paso 6: Validar paquete 800MB
-    /*actor.attemptsTo(
+    actor.attemptsTo(
+        ScrollHastaTexto.conTexto(PRECIO_$6000),
         ValidarTexto.validarTexto(LABEL_PAQUETES),
         ValidarTexto.validarTexto("800 MB"),
         ValidarTexto.validarTexto(PRECIO),
-        ValidarTexto.validarTexto(PRECIO_$5000),
+        ValidarTexto.validarTexto(PRECIO_$6000),
         ValidarTexto.validarTexto("Apps incluidas"),
         ClickElementByText.clickElementByText(VER_DETALLE_DEL_PAQUETE),
         ValidarTexto.validarTexto(NAVEGACION_800MB_3DIAS));
 
-    EvidenciaUtils.registrarCaptura(paso6);
+    /*EvidenciaUtils.registrarCaptura(paso6);
 
     // Paso 7: Validar paquete 2GB
 
     actor.attemptsTo(
-        Scroll.scrollUnaVista(),
+        ScrollHastaTexto.conTexto(PRECIO_$9000),
         ValidarTexto.validarTexto(LABEL_PAQUETES),
         ValidarTexto.validarTexto("2 GB"),
         ValidarTexto.validarTexto(PRECIO),

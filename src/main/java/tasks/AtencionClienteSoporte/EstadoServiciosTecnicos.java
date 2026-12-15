@@ -6,6 +6,7 @@ import static utils.Constants.*;
 
 import interactions.Click.ClickElementByText;
 import interactions.Click.ClickTextoQueContengaX;
+import interactions.Click.TocarLineaWebView;
 import interactions.validations.ValidarTexto;
 import interactions.wait.WaitFor;
 import interactions.wait.WaitForResponse;
@@ -43,11 +44,10 @@ public class EstadoServiciosTecnicos implements Task {
     public <T extends Actor> void performAs(T actor) {
       EvidenciaUtils.registrarCaptura("Seleccionar línea y ver detalle");
 
-      AndroidObject.scrollCorto2(actor, user.getNumero() + " " + VER_DETALLE);
-
-      actor.attemptsTo(
-          ClickTextoQueContengaX.elTextoContiene(user.getNumero() + " " + VER_DETALLE),
-          WaitForResponse.withText(ORDENES_DE_SERVICIO));
+              TocarLineaWebView.desplazarSinInercia(actor, LINEA + " " + user.getNumero());
+              actor.attemptsTo(
+              ClickTextoQueContengaX.elTextoContiene(user.getNumero()),
+              WaitForResponse.withText(ORDENES_DE_SERVICIO));
     }
 
     public static Performable ejecutar() {

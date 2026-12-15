@@ -298,7 +298,7 @@ public class PagosYConsultasDefinitions {
 
     theActorInTheSpotlight()
         .attemptsTo(
-            Click.on(BTN_PAQUETES_ADICIONALES), WaitFor.aTime(3000));
+            ClickTextoQueContengaX.elTextoContiene(PAQUETES_ADICIONALES), WaitFor.aTime(3000));
   }
 
   @Entonces("VALIDA DIRECCIONAMIENTO PAQUETES ADICIONALES")

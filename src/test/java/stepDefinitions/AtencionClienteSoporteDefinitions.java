@@ -12,6 +12,7 @@ import interactions.Scroll.Scroll;
 import interactions.Scroll.ScrollHastaTexto;
 import interactions.validations.ValidarTexto;
 import interactions.validations.ValidarTextoQueContengaX;
+import interactions.wait.WaitForResponse;
 import models.User;
 import net.serenitybdd.screenplay.actions.Click;
 import tasks.AtencionClienteSoporte.*;
@@ -136,6 +137,16 @@ public class AtencionClienteSoporteDefinitions {
   @Y("^SELECCIONA LA OPCION ESTADO SERVICIOS TECNICOS$")
   public void seleccionaLaOpcionEstadoServiciosTecnicos() {
     theActorInTheSpotlight().attemptsTo(EstadoServiciosTecnicos.ingresar());
+  }
+
+  @Y("^SELECCIONA LA OPCION ESTADO SERVICIOS TECNICOS PREPAGO$")
+  public void seleccionaLaOpcionEstadoServiciosTecnicosPrepago() {
+    final String paso = "Menu Atención al cliente y soporte";
+    theActorInTheSpotlight().attemptsTo(
+            ClickOpcionDelModulo.verMasDe(ATENCION_AL_CLIENTE),
+            ClickTextoQueContengaX.elTextoContiene(ESTADO_SERVICIOS_TECNICOS),
+            WaitForResponse.withText(POSTPAGO));
+    EvidenciaUtils.registrarCaptura(paso);
   }
 
   @Y("^DESPLAZA HASTA LINEA Y SELECCIONA VER DETALLE SERVICIOS TECNICOS$")

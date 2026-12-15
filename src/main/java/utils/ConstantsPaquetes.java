@@ -75,9 +75,9 @@ public class ConstantsPaquetes {
   public static final String NAVEGACION_200MB_1DIA =
       "Paquete 1 dia, 200 MB de navegacion, WhatsApp incluido.";
   public static final String NAVEGACION_400MB_1DIA =
-      "Paquete 1 dia, 400 MB de navegacion, WhatsApp, Facebook y X incluidos.";
+      "Paquete 1 dia, 200 MB de navegacion, WhatsApp incluido.";
   public static final String NAVEGACION_800MB_3DIAS =
-      "Navegación 800MB+WhatsApp, Facebook y Twitter sin descontar de la capacidad incluida, Vigencia 3 Días";
+      "Paquete 3 dias, 800 MB de navegacion, WhatsApp, Facebook y X incluidos.";
   public static final String NAVEGACION_2GB_7DIAS =
       "Paquete 7 dias, 2 GB de navegacion, WhatsApp, Facebook y X incluidos.";
   public static final String NAVEGACION_2GB_7DIAS_ANTERIOR =

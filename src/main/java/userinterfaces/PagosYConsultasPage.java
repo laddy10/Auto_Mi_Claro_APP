@@ -51,7 +51,7 @@ public class PagosYConsultasPage {
                   "//android.view.View[@resource-id=\"__react-content\"]/android.view.View/android.widget.Button[1]"));
 
   public static final Target TXT_CONTRASENA_FACTURA =
-      Target.the("Campo contraseña factura").located(By.id("com.android.chrome:id/password"));
+      Target.the("Campo contraseña factura").located(By.id("com.android.chrome:id/alertTitle"));
 
   public static final Target URL_FACTURA_DESCARGADA =
       Target.the("URL factura descargada").located(By.id("com.android.chrome:id/url_bar"));
@@ -212,10 +212,10 @@ public class PagosYConsultasPage {
                           By.xpath(
                                   "//android.widget.Button[@resource-id=\"btn_account\" and @text=\"Línea 310 263 9171 Ver detalle\"]"));
 
-  public static final Target BTN_PAQUETES_ADICIONALES =
-          Target.the("Botón paquetes adicionales")
+  public static final Target POPUP_CONTRASENA =
+          Target.the("Mensaje emergente de contraseña")
                   .located(
                           By.xpath(
-                                  "(//android.widget.TextView[@text=\"Paquetes adicionales\"])[2]"));
+                                  "//android.widget.TextView[@resource-id=\"com.android.chrome:id/alertTitle\"]"));
 
 }

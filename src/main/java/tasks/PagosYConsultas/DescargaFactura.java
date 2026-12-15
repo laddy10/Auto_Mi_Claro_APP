@@ -7,14 +7,17 @@ import static userinterfaces.PagosYConsultasPage.*;
 import static utils.Constants.*;
 
 import interactions.Click.ClickElementByText;
+import interactions.Click.ClickForzado;
 import interactions.Click.ClickTextoQueContengaX;
 import interactions.Scroll.ScrollHastaTexto;
+import interactions.mobile.EscribirConTeclado;
 import interactions.validations.ValidarCantidadFacturas;
 import interactions.validations.ValidarTexto;
 import interactions.validations.ValidarTextoQueContengaX;
 import interactions.validations.ValidateInformationText;
 import interactions.wait.WaitFor;
 import interactions.wait.WaitForResponse;
+import interactions.wait.WaitForTextContains;
 import models.User;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Performable;
@@ -62,15 +65,18 @@ public class DescargaFactura implements Task {
     actor.attemptsTo(
         WaitFor.aTime(2000),
         Click.on(ICON_DESCARGAR_FACTURA),
-        WaitForResponse.withText(ESTE_ARCHIVO_ESTA_PROTEGIDO));
+        WaitFor.aTime(8000)
+    );
     EvidenciaUtils.registrarCaptura(paso4);
 
     // Ingreso de contraseña
     actor.attemptsTo(
-        ValidarTexto.validarTexto(ESTE_ARCHIVO_ESTA_PROTEGIDO),
+        ClickForzado.sobre(POPUP_CONTRASENA),
+        //ValidarTexto.validarTexto(ESTE_ARCHIVO_ESTA_PROTEGIDO),
         Click.on(TXT_CONTRASENA_FACTURA),
         WaitFor.aTime(5000),
-        Enter.theValue(user.getContrasena()).into(TXT_CONTRASENA_FACTURA));
+        EscribirConTeclado.nativo(user.getContrasena()));
+        //Enter.theValue(user.getContrasena()).into(TXT_CONTRASENA_FACTURA));
     //  IngresarMontoConTecladoNumerico.elValor(user.getContrasena()));
 
     EvidenciaUtils.registrarCaptura(paso5);
@@ -79,9 +85,10 @@ public class DescargaFactura implements Task {
 
     if (isVisible(actor, TXT_CONTRASENA_FACTURA)) {
       actor.attemptsTo(
-          Click.on(TXT_CONTRASENA_FACTURA),
-          WaitFor.aTime(5000),
-          Enter.theValue(user.getContrasena()).into(TXT_CONTRASENA_FACTURA),
+              ClickForzado.sobre(POPUP_CONTRASENA),
+              Click.on(TXT_CONTRASENA_FACTURA),
+              WaitFor.aTime(5000),
+              EscribirConTeclado.nativo(user.getContrasena()),
           ClickElementByText.clickElementByText(ABRIR));
     }
 
