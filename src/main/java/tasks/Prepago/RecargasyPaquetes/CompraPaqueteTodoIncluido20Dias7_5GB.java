@@ -22,6 +22,7 @@ import utils.AndroidObject;
 import utils.CapturaDePantallaMovil;
 import utils.EvidenciaUtils;
 import utils.FormateadorValor;
+import utils.PaqueteCardHelper;
 
 public class CompraPaqueteTodoIncluido20Dias7_5GB extends AndroidObject implements Task {
 
@@ -59,15 +60,17 @@ public class CompraPaqueteTodoIncluido20Dias7_5GB extends AndroidObject implemen
     }
 
     // 3. Clic en Ver detalle del paquete
-    try {
-      actor.attemptsTo(Click.on(LBL_VER_DETALLE_1));
-    } catch (Exception e) {
+    if (!PaqueteCardHelper.clicVerDetalleDePaquete(actor, "7.5 GB", "25.000")) {
       try {
-        actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(VER_DETALLE_DEL_PAQUETE));
-      } catch (Exception e2) {
+        actor.attemptsTo(Click.on(LBL_VER_DETALLE_1));
+      } catch (Exception e) {
         try {
-          actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene("Ver detalle"));
-        } catch (Exception ignored) {
+          actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(VER_DETALLE_DEL_PAQUETE));
+        } catch (Exception e2) {
+          try {
+            actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene("Ver detalle"));
+          } catch (Exception ignored) {
+          }
         }
       }
     }
@@ -95,20 +98,22 @@ public class CompraPaqueteTodoIncluido20Dias7_5GB extends AndroidObject implemen
     EvidenciaUtils.registrarCaptura("Detalle paquete Todo Incluido 20 días 7.5GB validado: $25.000 - 20 días");
 
     // 5. Scroll leve si es necesario y Clic en botón Comprar
-    try {
-      actor.attemptsTo(Click.on(BTN_COMPRAR_1));
-    } catch (Exception e) {
+    if (!PaqueteCardHelper.clicComprarDePaquete(actor, "7.5 GB de navegacion", "7.5 GB", "25.000")) {
       try {
-        actor.attemptsTo(
-            Scroll.scrollMediaVista(),
-            Click.on(BTN_COMPRAR_1));
-      } catch (Exception e2) {
+        actor.attemptsTo(Click.on(BTN_COMPRAR_1));
+      } catch (Exception e) {
         try {
-          actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(COMPRAR));
-        } catch (Exception e3) {
+          actor.attemptsTo(
+              Scroll.scrollMediaVista(),
+              Click.on(BTN_COMPRAR_1));
+        } catch (Exception e2) {
           try {
-            actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene("Comprar"));
-          } catch (Exception ignored) {
+            actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(COMPRAR));
+          } catch (Exception e3) {
+            try {
+              actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene("Comprar"));
+            } catch (Exception ignored) {
+            }
           }
         }
       }
@@ -117,7 +122,8 @@ public class CompraPaqueteTodoIncluido20Dias7_5GB extends AndroidObject implemen
     // 6. Esperar y validar pantalla Elegir otro medio de pago
     actor.attemptsTo(
         WaitForResponse.withText(ELEGIR_OTRO_MEDIO_PAGO),
-        WaitFor.aTime(1000));
+        WaitFor.aTime(1000),
+        Scroll.scrollUnaVista());
 
     try {
       actor.attemptsTo(ValidarTexto.validarTexto(PRECIO_$25000));

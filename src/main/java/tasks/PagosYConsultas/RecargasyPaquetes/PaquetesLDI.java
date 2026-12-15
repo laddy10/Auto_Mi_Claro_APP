@@ -5,8 +5,10 @@ import static userinterfaces.PagosYConsultasPage.CBX_TIPO_PAQUETE;
 import static utils.Constants.*;
 
 import interactions.Click.ClickElementByText;
+import interactions.Scroll.Scroll;
 import interactions.validations.ValidarTexto;
 import interactions.validations.ValidarTextoQueContengaX;
+import interactions.wait.WaitFor;
 import interactions.wait.WaitForResponse;
 import models.User;
 import net.serenitybdd.screenplay.Actor;
@@ -50,6 +52,8 @@ public class PaquetesLDI implements Task {
         ClickElementByText.clickElementByText(COMPRAR),
         WaitForResponse.withText(ELEGIR_OTRO_MEDIO_PAGO),
         ValidarTexto.validarTexto(CARGO_FACTURA_CLARO),
+        WaitFor.aTime(1000),
+        Scroll.scrollUnaVista(),
         ValidarTextoQueContengaX.elTextoContiene(VALOR_A_PAGAR));
 
     EvidenciaUtils.registrarCaptura(paso4);

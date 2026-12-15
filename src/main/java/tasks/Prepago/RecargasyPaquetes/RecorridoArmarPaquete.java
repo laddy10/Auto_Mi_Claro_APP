@@ -7,6 +7,7 @@ import static userinterfaces.PagosyConsultasPrePage.DROPDOWN_DURACION;
 import static utils.Constants.*;
 
 import interactions.Click.ClickTextoQueContengaX;
+import interactions.Scroll.Scroll;
 import interactions.wait.WaitFor;
 import interactions.wait.WaitForResponse;
 import models.User;
@@ -64,7 +65,9 @@ public class RecorridoArmarPaquete implements Task {
     // Ir a pagar
     actor.attemptsTo(
         ClickTextoQueContengaX.elTextoContiene(IR_A_PAGAR),
-        WaitForResponse.withText(ELEGIR_OTRO_MEDIO_PAGO));
+        WaitForResponse.withText(ELEGIR_OTRO_MEDIO_PAGO),
+        WaitFor.aTime(1000),
+        Scroll.scrollUnaVista());
   }
 
   public static Performable navegar() {

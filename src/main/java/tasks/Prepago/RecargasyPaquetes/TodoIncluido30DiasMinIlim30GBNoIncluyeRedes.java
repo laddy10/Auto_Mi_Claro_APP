@@ -10,6 +10,7 @@ import interactions.Click.ClickTextoQueContengaX;
 import interactions.Scroll.Scroll;
 import interactions.validations.ValidarTexto;
 import interactions.validations.ValidarTextoQueContengaX;
+import interactions.wait.WaitFor;
 import interactions.wait.WaitForResponse;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Performable;
@@ -19,6 +20,7 @@ import utils.AndroidObject;
 import utils.CapturaDePantallaMovil;
 import utils.EvidenciaUtils;
 import utils.FormateadorValor;
+import utils.PaqueteCardHelper;
 
 public class TodoIncluido30DiasMinIlim30GBNoIncluyeRedes extends AndroidObject implements Task {
 
@@ -39,10 +41,12 @@ public class TodoIncluido30DiasMinIlim30GBNoIncluyeRedes extends AndroidObject i
       actor.attemptsTo(ValidarTextoQueContengaX.elTextoContiene("35.000"));
     }
 
-    try {
-      actor.attemptsTo(Click.on(LBL_VER_DETALLE_2));
-    } catch (Exception e) {
-      actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(VER_DETALLE_DEL_PAQUETE));
+    if (!PaqueteCardHelper.clicVerDetalleDePaquete(actor, "30 GB", "35.000")) {
+      try {
+        actor.attemptsTo(Click.on(LBL_VER_DETALLE_2));
+      } catch (Exception e) {
+        actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(VER_DETALLE_DEL_PAQUETE));
+      }
     }
 
     try {
@@ -57,13 +61,18 @@ public class TodoIncluido30DiasMinIlim30GBNoIncluyeRedes extends AndroidObject i
     CapturaDePantallaMovil.tomarCapturaPantalla("captura_pantalla");
     EvidenciaUtils.registrarCaptura("Detalle paquete Todo Incluido 30 días 30GB validado");
 
-    try {
-      actor.attemptsTo(Click.on(BTN_COMPRAR_2));
-    } catch (Exception e) {
-      actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(COMPRAR));
+    if (!PaqueteCardHelper.clicComprarDePaquete(actor, "30 GB de navegacion", "30 GB", "35.000")) {
+      try {
+        actor.attemptsTo(Click.on(BTN_COMPRAR_2));
+      } catch (Exception e) {
+        actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(COMPRAR));
+      }
     }
 
-    actor.attemptsTo(WaitForResponse.withText(ELEGIR_OTRO_MEDIO_PAGO));
+    actor.attemptsTo(
+        WaitForResponse.withText(ELEGIR_OTRO_MEDIO_PAGO),
+        WaitFor.aTime(1000),
+        Scroll.scrollUnaVista());
 
     try {
       actor.attemptsTo(ValidarTexto.validarTexto(precioTexto));

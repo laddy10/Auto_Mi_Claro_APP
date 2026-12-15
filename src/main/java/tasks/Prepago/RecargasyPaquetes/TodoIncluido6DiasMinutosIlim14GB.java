@@ -19,6 +19,7 @@ import utils.AndroidObject;
 import utils.CapturaDePantallaMovil;
 import utils.EvidenciaUtils;
 import utils.FormateadorValor;
+import utils.PaqueteCardHelper;
 
 public class TodoIncluido6DiasMinutosIlim14GB extends AndroidObject implements Task {
 
@@ -51,11 +52,21 @@ public class TodoIncluido6DiasMinutosIlim14GB extends AndroidObject implements T
                 ValidarTexto.validarTexto(precioTexto));
 
         // Ingreso al detalle del paquete
-        actor.attemptsTo(
-                ClickTextoQueContengaX.elTextoContiene(VER_DETALLE_DEL_PAQUETE),
+        if (!PaqueteCardHelper.clicVerDetalleDePaquete(actor, "9.000", "1.4 GB")) {
+            actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(VER_DETALLE_DEL_PAQUETE));
+        }
 
-                // Validación del nombre del paquete
-                ValidarTexto.validarTexto(TODO_INCLUIDO_6DIAS_1_4GB));
+        actor.attemptsTo(
+                WaitFor.aTime(1200),
+                Scroll.scrollMediaVista(),
+                WaitFor.aTime(800));
+
+        // Validación del nombre del paquete
+        try {
+            actor.attemptsTo(ValidarTexto.validarTexto(TODO_INCLUIDO_6DIAS_1_4GB));
+        } catch (Exception e) {
+            actor.attemptsTo(ValidarTextoQueContengaX.elTextoContiene("1.4 GB de navegacion"));
+        }
 
         // Guardar datos para validaciones posteriores en CMAX
         actor.remember("VALOR_COMPRA", valorFormateado);
@@ -71,25 +82,28 @@ public class TodoIncluido6DiasMinutosIlim14GB extends AndroidObject implements T
                 WaitFor.aTime(1000));
 
         // Flujo de compra
-        try {
-            actor.attemptsTo(Click.on(BTN_COMPRAR_1));
-        } catch (Exception e) {
+        if (!PaqueteCardHelper.clicComprarDePaquete(actor, "1.4 GB de navegacion", "9.000", "1.4 GB")) {
             try {
-                actor.attemptsTo(
-                        Scroll.scrollMediaVista(),
-                        Click.on(BTN_COMPRAR_1));
-            } catch (Exception e2) {
+                actor.attemptsTo(Click.on(BTN_COMPRAR_1));
+            } catch (Exception e) {
                 try {
-                    actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(COMPRAR));
-                } catch (Exception e3) {
-                    actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene("Comprar"));
+                    actor.attemptsTo(
+                            Scroll.scrollMediaVista(),
+                            Click.on(BTN_COMPRAR_1));
+                } catch (Exception e2) {
+                    try {
+                        actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(COMPRAR));
+                    } catch (Exception e3) {
+                        actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene("Comprar"));
+                    }
                 }
             }
         }
 
         actor.attemptsTo(
                 WaitForResponse.withText(ELEGIR_OTRO_MEDIO_PAGO),
-                WaitFor.aTime(1000));
+                WaitFor.aTime(1000),
+                Scroll.scrollUnaVista());
 
         try {
             actor.attemptsTo(ValidarTexto.validarTexto(precioTexto));

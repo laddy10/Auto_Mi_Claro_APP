@@ -21,6 +21,7 @@ import net.serenitybdd.screenplay.actions.Click;
 import utils.CapturaDePantallaMovil;
 import utils.EvidenciaUtils;
 import utils.FormateadorValor;
+import utils.PaqueteCardHelper;
 
 public class CompraPaquete1000Minutos implements Task {
 
@@ -41,11 +42,13 @@ public class CompraPaquete1000Minutos implements Task {
       actor.attemptsTo(ValidarTextoQueContengaX.elTextoContiene("18.500"));
     }
 
-    // 3. Clic en Ver detalle del paquete 2
-    try {
-      actor.attemptsTo(Click.on(LBL_VER_DETALLE_2));
-    } catch (Exception e) {
-      actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(VER_DETALLE_DEL_PAQUETE));
+    // 3. Clic en Ver detalle del paquete de 1000 Minutos ($18.500)
+    if (!PaqueteCardHelper.clicVerDetalleDePaquete(actor, "18.500", "1000")) {
+      try {
+        actor.attemptsTo(Click.on(LBL_VER_DETALLE_2));
+      } catch (Exception e) {
+        actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(VER_DETALLE_DEL_PAQUETE));
+      }
     }
 
     actor.attemptsTo(WaitFor.aTime(1000));
@@ -64,16 +67,19 @@ public class CompraPaquete1000Minutos implements Task {
     EvidenciaUtils.registrarCaptura("Detalle paquete 1000 minutos validado: $18.500 - 20 días");
 
     // 5. Clic en Comprar
-    try {
-      actor.attemptsTo(Click.on(BTN_COMPRAR_2));
-    } catch (Exception e) {
-      actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(COMPRAR));
+    if (!PaqueteCardHelper.clicComprarDePaquete(actor, "1000 minutos", "18.500", "1000")) {
+      try {
+        actor.attemptsTo(Click.on(BTN_COMPRAR_2));
+      } catch (Exception e) {
+        actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(COMPRAR));
+      }
     }
 
     // 6. Esperar pantalla Elegir otro medio de pago
     actor.attemptsTo(
         WaitForResponse.withText(ELEGIR_OTRO_MEDIO_PAGO),
-        WaitFor.aTime(1000));
+        WaitFor.aTime(1000),
+        Scroll.scrollUnaVista());
 
     // 7. Validar precio en pantalla de medio de pago
     try {

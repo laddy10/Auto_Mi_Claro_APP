@@ -75,7 +75,8 @@ public class CompraPaqueteTodoIncluido15Dias20GB extends AndroidObject implement
     // 6. Esperar y validar pantalla Elegir otro medio de pago
     actor.attemptsTo(
         WaitForResponse.withText(ELEGIR_OTRO_MEDIO_PAGO),
-        WaitFor.aTime(1000));
+        WaitFor.aTime(1000),
+        Scroll.scrollUnaVista());
 
     try {
       actor.attemptsTo(ValidarTexto.validarTexto(PRECIO_$25000));

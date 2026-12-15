@@ -37,12 +37,13 @@ public class ElegirMedioPagoOtrosMedios implements Task {
     actor.attemptsTo(WaitForResponse.withText(RESUMEN_COMPRA), WaitFor.aTime(1500));
 
     String valor = actor.recall("VALOR_COMPRA");
+    String valorNormalizado = valor != null ? valor.replaceAll("[^0-9]", "") : "";
     String paquete = actor.recall("PAQUETE_CANAL");
     if (PAQUETE_1000M_20DIAS.equals(paquete)
-        || (paquete != null && (paquete.contains("1000") || paquete.toUpperCase().contains("VOZ")))
-        || (valor != null && valor.contains("18500"))) {
+        || "18500".equals(valorNormalizado)
+        || (paquete != null && (paquete.contains("1000") || paquete.toUpperCase().contains("VOZ")))) {
       actor.attemptsTo(ValidarResumenCompraPaqueteVoz.validar());
-    } else if ((valor != null && (valor.contains("25.000") || valor.contains("25000")))
+    } else if ("25000".equals(valorNormalizado)
         || (paquete != null && (paquete.contains("7.5") || paquete.contains("20GB") || paquete.contains("20 GB")))) {
       String vigenciaEsperada = (paquete != null && (paquete.contains("20GB") || paquete.contains("20 GB") || paquete.contains("15"))) ? "15" : "20";
       actor.attemptsTo(
@@ -54,8 +55,11 @@ public class ElegirMedioPagoOtrosMedios implements Task {
       CapturaDePantallaMovil.tomarCapturaPantalla("Resumen de compra paquete Todo Incluido validado");
       EvidenciaUtils.registrarCaptura("Resumen de compra paquete Todo Incluido validado con precio $25.000 y vigencia " + vigenciaEsperada + " días");
     } else if (NAVEGACION_2GB_7DIAS.equals(paquete)
-        || (paquete != null && paquete.toUpperCase().contains("NAVEGACION"))
-        || (valor != null && valor.contains("9000"))) {
+        || NAVEGACION_2GB_7DIAS_ANTERIOR.equals(paquete)
+        || "9000".equals(valorNormalizado)
+        || (paquete != null
+            && paquete.toUpperCase().contains("NAVEGACION")
+            && !paquete.toLowerCase().contains("minutos"))) {
       actor.attemptsTo(
           ValidarTexto.validarTexto(RESUMEN_COMPRA),
           ValidarTextoQueContengaX.elTextoContiene(VIGENCIA_LABEL),
@@ -64,8 +68,8 @@ public class ElegirMedioPagoOtrosMedios implements Task {
       CapturaDePantallaMovil.tomarCapturaPantalla("Resumen de compra paquete Navegación 2GB validado");
       EvidenciaUtils.registrarCaptura("Resumen de compra paquete Navegación 2GB validado con precio $9.000");
     } else if (SALUD_EN_LINEA_30DIAS_4BENEFICIARIOS.equals(paquete)
-        || (paquete != null && paquete.toUpperCase().contains("SALUD"))
-        || (valor != null && (valor.contains("6500") || valor.contains("6.500")))) {
+        || "6500".equals(valorNormalizado)
+        || (paquete != null && paquete.toUpperCase().contains("SALUD"))) {
       actor.attemptsTo(ValidarResumenCompraPaqueteApps.validar());
     } else {
       actor.attemptsTo(ValidarResumenCompraPaqueteTodoIncluido.validar());
