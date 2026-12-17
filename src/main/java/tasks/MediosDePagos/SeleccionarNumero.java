@@ -28,7 +28,7 @@ import static utils.ConstantsMiniVersiones.Versiones.MINI_VERSION_PAGA_TU_FACTUR
 public class SeleccionarNumero implements Task {
     private static final User user = TestDataProvider.getRealUser();
     private static final String paso = "Ingreso a Paga y consulta tus facturas";
-    private static final String paso2 = "Seleccionar la linea " + user.getNumeroPagaTuFactura();
+    private static final String paso2 = "Seleccionar la linea " + user.getNumero();
     private static final String paso3 = "Validar Mini Versión";
     private static final String paso4 = "Validar datos de pago: Referencia, fechas y valor";
 
@@ -42,15 +42,15 @@ public class SeleccionarNumero implements Task {
 
         actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(POSTPAGO));
 
-        TocarLineaWebView.desplazarSinInercia(actor, LINEA + " " + user.getNumeroPagaTuFactura());
+        TocarLineaWebView.desplazarSinInercia(actor, LINEA + " " + user.getNumero());
 
         EvidenciaUtils.registrarCaptura(paso2);
 
         actor.attemptsTo(
-                TocarLineaWebView.conTexto(LINEA + " " + user.getNumeroPagaTuFactura()),
+                TocarLineaWebView.conTexto(LINEA + " " + user.getNumero()),
                 WaitForResponse.withText(PAGAR_FACTURA));
 
-        TocarLineaWebView.verificarLineaAbierta(actor, user.getNumeroPagaTuFactura());
+        TocarLineaWebView.verificarLineaAbierta(actor, user.getNumero());
 
         actor.attemptsTo(
                 Click.on(BTN_TRES_PUNTOS_MAS),
