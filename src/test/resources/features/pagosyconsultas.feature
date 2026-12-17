@@ -439,7 +439,7 @@ Característica: Ingresar al modulo pagos y consultas
     Y   SELECCIONA METODO DE PAGO PSE
     Entonces VALIDA REDIRECCION A PSE
 
-  #@SA092 @cuenta_secundaria
+  @SA092 @cuenta_secundaria
   Escenario: Ingresar a paga tu factura y Validar redireccionamiento a medio de pago con tarjetas
     Dado EL USUARIO ABRE LA SUPER APP
     Cuando  REALIZA EL INGRESO
