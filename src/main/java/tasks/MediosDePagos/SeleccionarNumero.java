@@ -40,9 +40,10 @@ public class SeleccionarNumero implements Task {
 
         EvidenciaUtils.registrarCaptura(paso);
 
-        actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(POSTPAGO));
+        actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(POSTPAGO),
+        WaitForResponse.withAnyText(VER_DETALLE));
 
-        TocarLineaWebView.desplazarSinInercia(actor, LINEA + " " + user.getNumero() + " " + VER_DETALLE);
+        TocarLineaWebView.desplazarSinInercia(actor, LINEA + " " + user.getNumero());
 
         EvidenciaUtils.registrarCaptura(paso2);
 
