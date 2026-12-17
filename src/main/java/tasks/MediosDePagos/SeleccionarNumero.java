@@ -42,7 +42,7 @@ public class SeleccionarNumero implements Task {
 
         actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(POSTPAGO));
 
-        TocarLineaWebView.desplazarSinInercia(actor, LINEA + " " + user.getNumero());
+        TocarLineaWebView.desplazarSinInercia(actor, LINEA + " " + user.getNumero() + " " + VER_DETALLE);
 
         EvidenciaUtils.registrarCaptura(paso2);
 
