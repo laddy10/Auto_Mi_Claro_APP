@@ -401,4 +401,8 @@ public class EntretenimientoPage {
   public static final Target TXT_BIENVENIDO_ILIMITADO =
       Target.the("Texto ¡Bienvenido a Ilimitado!")
           .located(By.xpath("//*[@text='¡Bienvenido a Ilimitado!']"));
+
+  public static final Target TXT_ACCEPT =
+          Target.the("Texto accept all").located(By.xpath("//*[@text='ACCEPT ALL']"));
+
 }

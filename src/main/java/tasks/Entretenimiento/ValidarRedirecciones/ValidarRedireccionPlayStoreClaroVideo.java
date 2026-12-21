@@ -27,10 +27,14 @@ public class ValidarRedireccionPlayStoreClaroVideo implements Task {
     driver.activateApp("com.android.vending");*/
 
     // Esperar unos segundos para que la Play Store cargue
-    WaitFor.aTime(25000);
+    WaitFor.aTime(30000);
 
     // Validar textos visibles en Play Store
     actor.attemptsTo(ValidarTexto.validarTexto("Claro video"));
+
+    if (isVisible(actor, TXT_ACCEPT)) {
+      actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene("ACCEPT ALL"));
+    }
 
     if (isVisible(actor, TXT_DESINSTALAR)) {
       actor.attemptsTo(ValidarTexto.validarTexto("Desinstalar"));
