@@ -111,6 +111,7 @@ public class PaquetesDeDatos implements Task {
         ValidarTexto.validarTexto(LABEL_PAQUETES),
         ValidarTexto.validarTexto("800 MB"),
         ValidarTexto.validarTexto(PRECIO),
+        Scroll.scrollUnaVista(),
         ValidarTexto.validarTexto(PRECIO_$6000),
         ValidarTexto.validarTexto("Apps incluidas"),
         ClickElementByText.clickElementByText(VER_DETALLE_DEL_PAQUETE),
