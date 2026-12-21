@@ -85,6 +85,7 @@ public class DescargaFactura implements Task {
 
     if (isVisible(actor, TXT_CONTRASENA_FACTURA)) {
       actor.attemptsTo(
+              WaitFor.aTime(6000),
               ClickForzado.sobre(POPUP_CONTRASENA),
               Click.on(TXT_CONTRASENA_FACTURA),
               WaitFor.aTime(5000),
