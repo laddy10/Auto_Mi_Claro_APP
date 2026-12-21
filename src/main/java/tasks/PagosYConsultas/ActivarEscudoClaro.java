@@ -47,7 +47,7 @@ public class ActivarEscudoClaro implements Task {
                     ValidarTexto.validarTexto("No requiere instalacion de software")
             );
 
-            /*EvidenciaUtils.registrarCaptura(paso3);
+            EvidenciaUtils.registrarCaptura(paso3);
 
             actor.attemptsTo(
                     ClickTextoQueContengaX.elTextoContiene(COMPRAR),
@@ -55,7 +55,7 @@ public class ActivarEscudoClaro implements Task {
                     Click.on(BTN_ACTIVAR_ESCUDO),
                     ClickTextoQueContengaX.elTextoContiene(ACEPTAR_2),
                     WaitForResponse.withAnyText("Identificación de Cliente")
-            );*/
+            );
         }
 
         public static Performable activarEscudoClaro() {

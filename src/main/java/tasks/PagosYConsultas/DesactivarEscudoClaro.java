@@ -48,7 +48,7 @@ public class DesactivarEscudoClaro implements Task {
                 ValidarTexto.validarTexto("No requiere instalacion de software"),
                 Click.on(LNK_CANCELAR_SERVICIO));
 
-        /*EvidenciaUtils.registrarCaptura(paso3);
+        EvidenciaUtils.registrarCaptura(paso3);
 
         actor.attemptsTo(
                 ClickTextoQueContengaX.elTextoContiene(CANCELAR_SERVICIO),
@@ -59,7 +59,7 @@ public class DesactivarEscudoClaro implements Task {
         actor.attemptsTo(
                 Click.on(BTN_SI_CANCELAR),
                 ClickTextoQueContengaX.elTextoContiene(ACEPTAR_2),
-                EsperarTextoEnPantalla.alguno(60, "Identificación de Cliente"));*/
+                EsperarTextoEnPantalla.alguno(60, "Identificación de Cliente"));
     }
 
     public static Performable desactivarEscudoClaro() {
