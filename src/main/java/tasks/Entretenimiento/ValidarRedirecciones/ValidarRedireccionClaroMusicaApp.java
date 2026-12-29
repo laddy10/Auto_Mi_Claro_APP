@@ -85,7 +85,9 @@ public class ValidarRedireccionClaroMusicaApp implements Task {
     if (isVisible(actor, TXT_ABRIR)) {
       actor.attemptsTo(ClickElementByText.clickElementByText(ABRIR2));
       EvidenciaUtils.registrarCaptura("Condición: Abrir aplicación");
-    } /*
+    }
+
+    /*
 
       if (isVisible(actor, TXT_BIENVENIDO)) {
         actor.attemptsTo(ClickElementByText.clickElementByText(ACEPTAR_CONTINUAR));

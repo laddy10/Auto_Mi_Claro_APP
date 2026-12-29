@@ -6,12 +6,14 @@ import static utils.Constants.*;
 import interactions.Click.ClickTextoQueContengaX;
 import interactions.Click.TocarElementoVentanaWebView;
 import interactions.Click.TocarSwitchWebView;
+import interactions.wait.EsperarTextoEnPantalla;
 import interactions.wait.WaitFor;
 import interactions.wait.WaitForResponse;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
 import utils.AndroidObject;
+import utils.EstadoPrueba;
 import utils.EvidenciaUtils;
 
 public class DesactivarRoamingActivo implements Task {
@@ -19,6 +21,13 @@ public class DesactivarRoamingActivo implements Task {
   private static final String paso1 = "Hacer clic en Activar Roaming";
   private static final String paso2 = "Seleccionar línea para administrar Roaming " + NUMERO_LINEA;
   private static final String paso3 = "Desactivar Roaming";
+
+  /*
+   * El switch siempre reporta checked="false", así que el estado se conoce por el popup que abre:
+   * este texto si Roaming está activo, o las opciones de activación si está inactivo.
+   * Abrir el popup no cambia nada en la línea.
+   */
+  private static final String POPUP_DESACTIVAR = "Deseas desactivar";
 
 
   @Override
@@ -44,6 +53,18 @@ public class DesactivarRoamingActivo implements Task {
     actor.attemptsTo(
             WaitFor.aTime(5000),
             TocarSwitchWebView.junto("Servicio Roaming"),
+            EsperarTextoEnPantalla.alguno(20,
+                    POPUP_DESACTIVAR, ACTIVAR_POR_TIEMPO_INDEFINIDO, ACTIVAR_POR_TIEMPO_DEFINIDO));
+
+    String popup = actor.recall(EsperarTextoEnPantalla.TEXTO_ENCONTRADO);
+    if (ACTIVAR_POR_TIEMPO_INDEFINIDO.equals(popup) || ACTIVAR_POR_TIEMPO_DEFINIDO.equals(popup)) {
+      EvidenciaUtils.registrarCaptura("Roaming no estaba activo");
+      EstadoPrueba.motivoOmision = "La línea " + NUMERO_LINEA
+              + " no tenía Roaming activo (el switch abrió las opciones de activación).";
+      return;
+    }
+
+    actor.attemptsTo(
             TocarElementoVentanaWebView.de("Desactivar", "Deseas desactivar", "Solicitud procesada exitosamente")
     );
   }

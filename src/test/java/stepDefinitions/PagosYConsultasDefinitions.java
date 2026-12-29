@@ -90,9 +90,9 @@ public class PagosYConsultasDefinitions {
   @Y("INGRESA AL PORTAL DE RECARGAS Y PAQUETES")
   public void ingresaPortalRecargas() {
     theActorInTheSpotlight()
-        .attemptsTo(
-            AccesoRecargasYPaquetes.accederRecargasYPaquetes(),
-            ValidarInfoRecargas.validarInfoRecargas());
+            .attemptsTo(
+                    AccesoRecargasYPaquetes.accederRecargasYPaquetes(),
+                    ValidarInfoRecargas.validarInfoRecargas());
 
     ReportHooks.setLinea(user.getNumero());
   }
@@ -100,7 +100,7 @@ public class PagosYConsultasDefinitions {
   @Y("INGRESA A RECARGAS Y PAQUETES EN PREPAGO")
   public void ingresaPortalRecargasPrepago() {
     theActorInTheSpotlight()
-        .attemptsTo(SeleccionLineaPrepago.seleccionar(), ValidarInfoRecargas.validarInfoRecargas());
+            .attemptsTo(SeleccionLineaPrepago.seleccionar(), ValidarInfoRecargas.validarInfoRecargas());
   }
 
   @Entonces("VALIDA PAQUETES LDI")
@@ -126,19 +126,19 @@ public class PagosYConsultasDefinitions {
   @Entonces("^VALIDA LA REDIRECCION A MEDIOS DE PAGO DISPONIBLES$")
   public void redireccionMediosPagoDisponibles() {
     List<WebElementFacade> lblelegirotromediopago =
-        LBL_ELEGIR_OTRO_MEDIO_PAGO.resolveAllFor(theActorInTheSpotlight());
+            LBL_ELEGIR_OTRO_MEDIO_PAGO.resolveAllFor(theActorInTheSpotlight());
 
     if (!lblelegirotromediopago.isEmpty()) {
 
       final String paso5 = "Validar redirección a los medios de pago";
 
       theActorInTheSpotlight()
-          .attemptsTo(
-              ValidarTexto.validarTexto(ELEGIR_OTRO_MEDIO_PAGO),
-              ValidarTextoQueContengaX.elTextoContiene(TARJETA_C_D),
-              ValidarTextoQueContengaX.elTextoContiene(BOTON_BANCOLOMBIA),
-              // ValidarTextoQueContengaX.elTextoContiene(PSE1),
-              ValidarTextoQueContengaX.elTextoContiene(OTROS_MEDIOS));
+              .attemptsTo(
+                      ValidarTexto.validarTexto(ELEGIR_OTRO_MEDIO_PAGO),
+                      ValidarTextoQueContengaX.elTextoContiene(TARJETA_C_D),
+                      ValidarTextoQueContengaX.elTextoContiene(BOTON_BANCOLOMBIA),
+                      // ValidarTextoQueContengaX.elTextoContiene(PSE1),
+                      ValidarTextoQueContengaX.elTextoContiene(OTROS_MEDIOS));
 
       EvidenciaUtils.registrarCaptura(paso5);
     }
@@ -177,7 +177,7 @@ public class PagosYConsultasDefinitions {
   @Entonces("^GESTIONA COMPRAS RECURRENTES$")
   public void gestionaComprasRecurrentes() {
     theActorInTheSpotlight()
-        .attemptsTo(GestionarComprasRecurrentes.validarGestionarComprasRecurrentes());
+            .attemptsTo(GestionarComprasRecurrentes.validarGestionarComprasRecurrentes());
   }
 
   @Entonces("^VALIDA DETALLE DE TU PLAN$")
@@ -205,7 +205,7 @@ public class PagosYConsultasDefinitions {
   @Entonces("VALIDA DIRECCIONAMIENTO PAGAR FACTURA")
   public void validaDireccionamientoPagarFactura() {
     theActorInTheSpotlight()
-        .attemptsTo(ValidarDireccionamientoPagarFactura.validarDireccionamientoPagarFactura());
+            .attemptsTo(ValidarDireccionamientoPagarFactura.validarDireccionamientoPagarFactura());
   }
 
   @Y("INGRESA FAMILIA Y AMIGOS")
@@ -280,15 +280,15 @@ public class PagosYConsultasDefinitions {
     theActorInTheSpotlight().attemptsTo(ComprarAplicacionesNoPermitido.ingresarYValidar());
   }
 
-    @Y("INGRESA MEJORAR PLAN")
+  @Y("INGRESA MEJORAR PLAN")
   public void ingresaMejorarPlan() {
     EvidenciaUtils.registrarCaptura("Ingresar opción Gestionar mi plan - Mejorar plan");
 
     theActorInTheSpotlight()
-        .attemptsTo(
-            ClickTextoQueContengaX.elTextoContiene(GESTIONAR_MI_PLAN),
-            ClickTextoQueContengaX.elTextoContiene(MEJORAR_PLAN),
-            WaitForResponse.withText(VER_PLANES_ESPECIALES));
+            .attemptsTo(
+                    ClickTextoQueContengaX.elTextoContiene(GESTIONAR_MI_PLAN),
+                    ClickTextoQueContengaX.elTextoContiene(MEJORAR_PLAN),
+                    WaitForResponse.withText(VER_PLANES_ESPECIALES));
   }
 
   @Entonces("VALIDA DIRECCIONAMIENTO MEJORAR PLAN")
@@ -301,8 +301,8 @@ public class PagosYConsultasDefinitions {
     EvidenciaUtils.registrarCaptura("Ingresar opción Paquetes adicionales");
 
     theActorInTheSpotlight()
-        .attemptsTo(
-            ClickTextoQueContengaX.elTextoContiene(PAQUETES_ADICIONALES), WaitFor.aTime(3000));
+            .attemptsTo(
+                    ClickTextoQueContengaX.elTextoContiene(PAQUETES_ADICIONALES), WaitFor.aTime(3000));
   }
 
   @Entonces("VALIDA DIRECCIONAMIENTO PAQUETES ADICIONALES")
@@ -335,9 +335,9 @@ public class PagosYConsultasDefinitions {
     EvidenciaUtils.registrarCaptura("Hacer clic en Adelanta tu saldo");
 
     theActorInTheSpotlight()
-        .attemptsTo(
-            ClickTextoQueContengaX.elTextoContiene(ADELANTA_TU_SALDO),
-            WaitForResponse.withText(POSTPAGO));
+            .attemptsTo(
+                    ClickTextoQueContengaX.elTextoContiene(ADELANTA_TU_SALDO),
+                    WaitForResponse.withText(POSTPAGO));
   }
 
   @Y("VALIDA DIRECCIONAMIENTO CORRECTO")
@@ -370,9 +370,9 @@ public class PagosYConsultasDefinitions {
     EvidenciaUtils.registrarCaptura("Hacer clic en Portabilidad");
 
     theActorInTheSpotlight()
-        .attemptsTo(
-            ClickTextoQueContengaX.elTextoContiene(PORTABILIDAD),
-            WaitForResponse.withText(ESTADO_DE_PORTABILIDAD));
+            .attemptsTo(
+                    ClickTextoQueContengaX.elTextoContiene(PORTABILIDAD),
+                    WaitForResponse.withText(ESTADO_DE_PORTABILIDAD));
   }
 
   @Y("VALIDA VERSION DE MINIPROGRAMA PORTABILIDAD")
@@ -407,9 +407,9 @@ public class PagosYConsultasDefinitions {
     EvidenciaUtils.registrarCaptura("Hacer clic en Adquirir Productos");
 
     theActorInTheSpotlight()
-        .attemptsTo(
-            ClickTextoQueContengaX.elTextoContiene(ADQUIRIR_PRODUCTOS),
-            WaitForResponse.withText(POSTPAGO));
+            .attemptsTo(
+                    ClickTextoQueContengaX.elTextoContiene(ADQUIRIR_PRODUCTOS),
+                    WaitForResponse.withText(POSTPAGO));
   }
 
   @Y("VALIDA VERSION DE MINIPROGRAMA ADQUIRIR")
@@ -429,8 +429,8 @@ public class PagosYConsultasDefinitions {
     EvidenciaUtils.registrarCaptura("Hacer clic en eSIM Claro");
 
     theActorInTheSpotlight()
-        .attemptsTo(
-            ClickTextoQueContengaX.elTextoContiene(ESIM_CLARO), WaitForResponse.withText(POSTPAGO));
+            .attemptsTo(
+                    ClickTextoQueContengaX.elTextoContiene(ESIM_CLARO), WaitForResponse.withText(POSTPAGO));
   }
 
   @Entonces("INGRESAR LINEA POSTPAGO eSIM")
@@ -495,7 +495,7 @@ public class PagosYConsultasDefinitions {
   @Entonces("^ADMINISTRAR Y VALIDAR APLICACIONES INCLUIDAS$")
   public void administrarYValidarAplicacionesIncluidas() {
     theActorInTheSpotlight()
-        .attemptsTo(AdministrarAplicacionesIncluidasPermitido.administrarYValidar());
+            .attemptsTo(AdministrarAplicacionesIncluidasPermitido.administrarYValidar());
   }
 
   @Entonces("^ADMINISTRAR Y VALIDAR APLICACIONES NO PERMITIDO$")
@@ -506,7 +506,7 @@ public class PagosYConsultasDefinitions {
   @Y("^VALIDA DETALLE DE TU PLAN LINEA ESPECIFICA$")
   public void validaDetalleDeTuPlanLineaEspecifica() {
     theActorInTheSpotlight()
-        .attemptsTo(DetalleTuPlanLineaEspecificaPaquetes.validarDetalleTuPlan());
+            .attemptsTo(DetalleTuPlanLineaEspecificaPaquetes.validarDetalleTuPlan());
   }
 
   @Entonces("^VALIDA POPUP NO TIENE PAQUETES$")
@@ -529,7 +529,7 @@ public class PagosYConsultasDefinitions {
   @Y("INGRESAR LINEA POSTPAGO SERVICIO FAMILIA ACTIVO")
   public void ingresarLineaPostpagoServicioActivo() {
     theActorInTheSpotlight()
-        .attemptsTo(IngresarLineaPostpagoServicioActivo.ingresarLineaPostpagoServicioActivo());
+            .attemptsTo(IngresarLineaPostpagoServicioActivo.ingresarLineaPostpagoServicioActivo());
 
     ReportHooks.setLinea(user.getNumero());
   }
@@ -537,22 +537,22 @@ public class PagosYConsultasDefinitions {
   @Y("^SELECCIONA METODO DE PAGO PSE$")
   public void botonPseNequi() {
     theActorInTheSpotlight()
-        .attemptsTo(Click.on(BTN_PSE_NEQUI), WaitFor.aTime(2000), Click.on(BTN_PAGAR));
+            .attemptsTo(Click.on(BTN_PSE_NEQUI), WaitFor.aTime(2000), Click.on(BTN_PAGAR));
   }
 
   @Y("^SELECCIONA METODO DE PAGO TARJETA$")
   public void botonPagoTajeta() {
     theActorInTheSpotlight()
-        .attemptsTo(ClickTextoQueContengaX.elTextoContiene(TARJETA_C_D), WaitFor.aTime(2000));
+            .attemptsTo(ClickTextoQueContengaX.elTextoContiene(TARJETA_C_D), WaitFor.aTime(2000));
   }
 
   @Y("^SELECCIONA METODO DE PAGO BANCOLOMBIA$")
   public void botonPagoBancolombia() {
     theActorInTheSpotlight()
-        .attemptsTo(
-            ClickTextoQueContengaX.elTextoContiene(BOTON_BANCOLOMBIA),
-            WaitFor.aTime(2000),
-            Click.on(BTN_PAGAR));
+            .attemptsTo(
+                    ClickTextoQueContengaX.elTextoContiene(BOTON_BANCOLOMBIA),
+                    WaitFor.aTime(2000),
+                    Click.on(BTN_PAGAR));
   }
 
   @Entonces("^VALIDA REDIRECCION A PSE$")
@@ -590,14 +590,17 @@ public class PagosYConsultasDefinitions {
   @Entonces("ACTIVA ROAMING CON SERVICIO DESACTIVADO Y VIGENCIA INDEFINIDA")
   public void activarServicioRoaming() {
     theActorInTheSpotlight().attemptsTo(ActivarServicioRoaming.activarServicioRoaming());
+    finalizarSiNoAplica();
   }
   @Entonces("ACTIVA ROAMING CON SERVICIO DESACTIVADO Y VIGENCIA DEFINIDA")
   public void activarServicioRoamingVigenciaDefinida() {
     theActorInTheSpotlight().attemptsTo(ActivarServicioRoamingVigenciaDefinida.activarServicioRoamingVigenciaDefinida());
+    finalizarSiNoAplica();
   }
   @Entonces("DESACTIVA ROAMING ACTIVO")
   public void desactivarRoamingActivo() {
     theActorInTheSpotlight().attemptsTo(DesactivarRoamingActivo.desactivarRoamingActivo());
+    finalizarSiNoAplica();
   }
 
   @Y("^INGRESA A ESCUDO CLARO$")
@@ -631,11 +634,11 @@ public class PagosYConsultasDefinitions {
   public void confirmaActivacion() {
     theActorInTheSpotlight()
             .attemptsTo(
-            ValidarComprobanteTransaccion.conTitulo("Tu servicio se activó con éxito")
-                    .conProducto("Escudo Estandar")
-                    .conPagoTotal("$ 4.000")
-                    .conMetodoPago("Cargo a la factura Claro")
-    );
+                    ValidarComprobanteTransaccion.conTitulo("Tu servicio se activó con éxito")
+                            .conProducto("Escudo Estandar")
+                            .conPagoTotal("$ 4.000")
+                            .conMetodoPago("Cargo a la factura Claro")
+            );
   }
 
   private static void finalizarSiNoAplica() {
