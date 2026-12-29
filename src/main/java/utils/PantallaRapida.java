@@ -32,6 +32,10 @@ public final class PantallaRapida {
   private static final int ESPERA_IMPLICITA_NORMAL_S = 10;
   private static final long PAUSA_MS = 350L;
 
+  private static final Pattern ATRIBUTO_TEXT = Pattern.compile("\\stext=\"([^\"]*)\"");
+  /** \s de Java no incluye U+00A0 ni los demás espacios Unicode: se agregan con \p{Z}. */
+  private static final Pattern ESPACIOS = Pattern.compile("[\\s\\p{Z}]+");
+
   private final AndroidDriver driver;
   private String ultimoError = "";
 
@@ -144,8 +148,8 @@ public final class PantallaRapida {
       return null;
     }
     Matcher m =
-        Pattern.compile("<[^>]*\\sresource-id=\"[^\"]*:id/" + Pattern.quote(id) + "\"[^>]*>")
-            .matcher(xml);
+            Pattern.compile("<[^>]*\\sresource-id=\"[^\"]*:id/" + Pattern.quote(id) + "\"[^>]*>")
+                    .matcher(xml);
     return m.find() ? m.group() : null;
   }
 
@@ -168,6 +172,30 @@ public final class PantallaRapida {
     return m.find() ? desescapar(m.group(1)).trim() : "";
   }
 
+  /**
+   * ¿Algún elemento contiene ese texto? Ignora mayúsculas y el tipo de espacio: la app mezcla
+   * espacios normales, espacios de no separación (U+00A0) y saltos de línea dentro de un mismo
+   * título, y con textContains o @text esas variantes no coinciden aunque se vean iguales.
+   */
+  public static boolean contieneTexto(String xml, String texto) {
+    String buscado = normalizar(texto).toLowerCase();
+    if (xml == null || buscado.isEmpty()) {
+      return false;
+    }
+    Matcher m = ATRIBUTO_TEXT.matcher(xml);
+    while (m.find()) {
+      if (normalizar(desescapar(m.group(1))).toLowerCase().contains(buscado)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** Deja un solo espacio normal donde haya espacios de cualquier tipo o saltos de línea. */
+  public static String normalizar(String texto) {
+    return texto == null ? "" : ESPACIOS.matcher(texto).replaceAll(" ").trim();
+  }
+
   /** Textos que se ven en pantalla (sin campos de entrada), para explicar un fallo. */
   public static String textosVisibles(String xml) {
     List<String> textos = new ArrayList<>();
@@ -188,11 +216,13 @@ public final class PantallaRapida {
 
   private static String desescapar(String s) {
     return s.replace("&#10;", " ")
-        .replace("&quot;", "\"")
-        .replace("&apos;", "'")
-        .replace("&lt;", "<")
-        .replace("&gt;", ">")
-        .replace("&amp;", "&");
+            .replace("&#13;", " ")
+            .replace("&#160;", " ")
+            .replace("&quot;", "\"")
+            .replace("&apos;", "'")
+            .replace("&lt;", "<")
+            .replace("&gt;", ">")
+            .replace("&amp;", "&");
   }
 
   // ─────────────────────────── acciones ───────────────────────────

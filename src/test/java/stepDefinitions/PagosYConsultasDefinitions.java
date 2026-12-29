@@ -22,6 +22,7 @@ import net.serenitybdd.core.pages.WebElementFacade;
 import net.serenitybdd.screenplay.actions.Click;
 import org.openqa.selenium.support.ui.Wait;
 import tasks.Comunes.ValidarComprobanteTransaccion;
+import tasks.Comunes.ValidarPopupConfirmacion;
 import tasks.MediosDePagos.Bancolombia;
 import tasks.MediosDePagos.PSEPagaTuFactura;
 import tasks.MediosDePagos.SeleccionarNumero;
@@ -42,6 +43,9 @@ import tasks.Roaming.CompraPaqueteDatos;
 import tasks.Roaming.CompraPaqueteVozDatos;
 import utils.EvidenciaUtils;
 import utils.TestDataProvider;
+import net.thucydides.core.steps.StepEventBus;
+import org.junit.AssumptionViolatedException;
+import utils.EstadoPrueba;
 
 public class PagosYConsultasDefinitions {
 
@@ -605,10 +609,10 @@ public class PagosYConsultasDefinitions {
             WaitFor.aTime(8000));
     EvidenciaUtils.registrarCaptura(paso);
   }
-
   @Entonces("ACTIVA ESCUDO CLARO")
   public void activaEscudoClaro() {
     theActorInTheSpotlight().attemptsTo(ActivarEscudoClaro.activarEscudoClaro());
+    finalizarSiNoAplica();
   }
 
   @Y("VALIDA OTP")
@@ -620,6 +624,7 @@ public class PagosYConsultasDefinitions {
   @Entonces("DESACTIVA ESCUDO CLARO")
   public void desactivaEscudoClaro() {
     theActorInTheSpotlight().attemptsTo(DesactivarEscudoClaro.desactivarEscudoClaro());
+    finalizarSiNoAplica();
   }
 
   @Entonces("CONFIRMA ACTIVACION DEL SERVICIO")
@@ -633,14 +638,20 @@ public class PagosYConsultasDefinitions {
     );
   }
 
+  private static void finalizarSiNoAplica() {
+    if (EstadoPrueba.omitido() && !StepEventBus.getEventBus().aStepInTheCurrentTestHasFailed()) {
+      StepEventBus.getEventBus().assumptionViolated(EstadoPrueba.motivoOmision);
+      throw new AssumptionViolatedException(EstadoPrueba.motivoOmision);
+    }
+  }
+
   @Entonces("CONFIRMA DESACTIVACION DEL SERVICIO")
   public void confirmaDesactivacion() {
     theActorInTheSpotlight()
             .attemptsTo(
-                    ValidarComprobanteTransaccion.conTitulo("Tu servicio se activó con éxito")
-                            .conProducto("Escudo Estandar")
-                            .conPagoTotal("$ 4.000")
-                            .conMetodoPago("Cargo a la factura Claro")
+                    ValidarPopupConfirmacion.conTitulo("Tu servicio se canceló con éxito")
+                            .yTextos("Reactivar mi servicio", "Finalizar")
+                            .esperandoMaximo(90)
             );
   }
 }

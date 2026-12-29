@@ -16,6 +16,10 @@ public class EscudoClaroPage {
     public static final Target RD_6448 = Target.the("Radiobutton teléfono terminado en 6448")
             .located(By.xpath("//android.view.View[@resource-id=\"pngl2\"]/android.view.View[5]/android.widget.TextView"));
 
+    public static final Target RD_8443 = Target.the("Radiobutton teléfono terminado en 8443")
+            .located(By.xpath("//android.view.View[@resource-id=\"pngl2\"]/android.view.View[9]/android.widget.TextView"));
+
+
     public static final Target BTN_ENVIAR_PIN = Target.the("Botón Enviar pin")
             .located(By.xpath("//android.widget.Button[@resource-id=\"idBtnEnviarPin\"]"));
 

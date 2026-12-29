@@ -7,8 +7,11 @@ import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Interaction;
 import net.serenitybdd.screenplay.targets.Target;
 import net.thucydides.core.annotations.Step;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
 import utils.AndroidObject;
+
+import java.util.function.Function;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
 
@@ -27,6 +30,7 @@ public class EscribirOtp implements Interaction {
 
     private static final long PAUSA_ENTRE_TECLAS_MS = 150;
     private static final int INTENTOS = 2;
+    private static final int INTENTOS_CAMPO = 5;
 
     private final String codigo;
     private final Target campo;
@@ -44,14 +48,13 @@ public class EscribirOtp implements Interaction {
     @Step("{0} ingresa el código OTP recibido por SMS")
     public <T extends Actor> void performAs(T actor) {
         AndroidDriver<?> driver = AndroidObject.androidDriver(actor);
-        WebElement elemento = campo.resolveFor(actor).getWrappedElement();
 
         for (int intento = 1; intento <= INTENTOS; intento++) {
-            elemento.click(); // da el foco al campo y abre el teclado
-            borrarContenido(driver, elemento);
+            conCampo(actor, e -> { e.click(); return null; }); // da el foco al campo y abre el teclado
+            borrarContenido(driver, actor);
             teclear(driver, codigo);
 
-            if (valorDelCampo(elemento).equals(codigo)) {
+            if (valorDelCampo(actor).equals(codigo)) {
                 return;
             }
             System.out.println("[OTP] El campo no quedó con el código completo, reintento " + intento);
@@ -60,8 +63,8 @@ public class EscribirOtp implements Interaction {
     }
 
     /** Borra con la tecla DEL para que el formulario también reciba el evento. */
-    private void borrarContenido(AndroidDriver<?> driver, WebElement elemento) {
-        int largo = valorDelCampo(elemento).length();
+    private void borrarContenido(AndroidDriver<?> driver, Actor actor) {
+        int largo = valorDelCampo(actor).length();
         if (largo == 0) {
             return;
         }
@@ -78,8 +81,25 @@ public class EscribirOtp implements Interaction {
         }
     }
 
-    private String valorDelCampo(WebElement elemento) {
-        String texto = elemento.getText();
+    /**
+     * Ubica el campo de nuevo en cada uso: el formulario web se redibuja al escribir y una
+     * referencia guardada puede quedar obsoleta (StaleElementReferenceException).
+     */
+    private <R> R conCampo(Actor actor, Function<WebElement, R> accion) {
+        for (int intento = 1; ; intento++) {
+            try {
+                return accion.apply(campo.resolveFor(actor).getWrappedElement());
+            } catch (StaleElementReferenceException e) {
+                if (intento == INTENTOS_CAMPO) {
+                    throw e;
+                }
+                dormir(400);
+            }
+        }
+    }
+
+    private String valorDelCampo(Actor actor) {
+        String texto = conCampo(actor, WebElement::getText);
         return texto == null ? "" : texto.replaceAll("\\D", "");
     }
 

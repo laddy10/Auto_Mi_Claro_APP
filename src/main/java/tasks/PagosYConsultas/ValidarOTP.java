@@ -7,7 +7,6 @@ import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
 import tasks.Comunes.IngresarOtpSms;
-import tasks.Comunes.ValidarComprobanteTransaccion;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
 import static userinterfaces.EscudoClaroPage.*;
@@ -22,7 +21,7 @@ public class ValidarOTP implements Task {
         actor.attemptsTo(
                 Click.on(RD_TELEFONO),
                 WaitFor.aTime(2000),
-                Click.on(RD_6448),
+                Click.on(RD_8443), // Localizador para pruebas locales RD_6448
                 Scroll.scrollUnaVista(),
                 Click.on(BTN_ENVIAR_PIN), // solicita el SMS
 

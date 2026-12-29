@@ -30,7 +30,7 @@ public class EstadoServiciosTecnicos implements Task {
 
     actor.attemptsTo(
         ClickTextoQueContengaX.elTextoContiene(ESTADO_SERVICIOS_TECNICOS),
-        WaitForResponse.withText(POSTPAGO));
+        WaitForResponse.withText(ESTADO_SERVICIOS_TECNICOS));
   }
 
   public static Performable ingresar() {

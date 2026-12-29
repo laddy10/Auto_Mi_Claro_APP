@@ -3,6 +3,7 @@ package questions;
 import net.serenitybdd.core.pages.WebElementFacade;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Question;
+import utils.PantallaRapida;
 
 import java.util.List;
 
@@ -27,8 +28,8 @@ public class DatoComprobante implements Question<String> {
         if (valores.isEmpty()) {
             return "";
         }
-        String texto = valores.get(0).getText();
-        return texto == null ? "" : texto.trim();
+        // La app separa algunos valores con U+00A0 ("$[U+00A0]4.000"): se devuelven con espacios normales
+        return PantallaRapida.normalizar(valores.get(0).getText());
     }
 
     @Override

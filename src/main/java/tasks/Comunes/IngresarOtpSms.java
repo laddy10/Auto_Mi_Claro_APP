@@ -1,12 +1,12 @@
 package tasks.Comunes;
 
 import hooks.ReportHooks;
+import interactions.comunes.ConfirmarOtp;
 import interactions.comunes.EscribirOtp;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.targets.Target;
-import net.serenitybdd.screenplay.waits.WaitUntil;
 import net.thucydides.core.annotations.Step;
 import utils.CapturaDePantallaMovil;
 import utils.LectorOtpSms;
@@ -14,7 +14,6 @@ import utils.LectorOtpSms;
 import java.util.Optional;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
-import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isEnabled;
 
 /**
  * Lee el OTP que llegó por SMS y lo escribe en el campo indicado. Sirve para cualquier
@@ -122,9 +121,7 @@ public class IngresarOtpSms implements Task {
         registrarEvidencia("Código OTP ingresado");
 
         if (botonConfirmar != null) {
-            actor.attemptsTo(
-                    WaitUntil.the(botonConfirmar, isEnabled()).forNoMoreThan(10).seconds(),
-                    Click.on(botonConfirmar));
+            actor.attemptsTo(ConfirmarOtp.con(botonConfirmar, campo, codigo));
             registrarEvidencia("Código OTP enviado para validación");
         }
     }

@@ -9,10 +9,16 @@ import net.serenitybdd.screenplay.Interaction;
 import net.thucydides.core.annotations.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
+import org.openqa.selenium.OutputType;
 import org.openqa.selenium.Rectangle;
 import org.openqa.selenium.WebElement;
-import utils.AndroidObject; // ajusta el paquete si AndroidObject vive en otro lado
+import utils.AndroidObject;
+import utils.BotonRojoEnCaptura;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -23,13 +29,18 @@ import static net.serenitybdd.screenplay.Tasks.instrumented;
  *
  * El botón vive dentro de un WebView React que NO expone su árbol de
  * accesibilidad a UiAutomator2, por eso no aparece en el source ni por texto.
- * Estrategia en cascada:
+ * Primero se ubica el botón en el screenshot, se toca y se verifica que el carrusel se cerró;
+ * si sigue ahí, se reintenta. Si no se ve en el screenshot, se usa la estrategia en cascada:
  *   1. UiAutomator (por si en otra versión/dispositivo sí expone texto o content-desc).
  *   2. Contexto WEBVIEW (solo si la app tiene WebContents debugging habilitado).
  *   3. Coordenadas relativas, ancladas al TextView vacío del indicador de páginas
  *      (bounds [0,1773][1080,1823]), que sí aparece en el source.
  */
 public class TocarConoceMas implements Interaction {
+
+    private static final int MAX_INTENTOS = 4;
+    private static final long ESPERA_CIERRE_MS = 8_000;
+    private static final long PAUSA_MS = 700;
 
     private static final String TEXTO_PARCIAL = "Conoce m"; // evita depender de la tilde
     private static final String NATIVE_APP = "NATIVE_APP";
@@ -61,6 +72,10 @@ public class TocarConoceMas implements Interaction {
         AndroidDriver<?> driver = AndroidObject.androidDriver(actor);
         driver.manage().timeouts().implicitlyWait(1, TimeUnit.SECONDS);
         try {
+            if (porImagen(driver)) {
+                return;
+            }
+            System.out.println("[ConoceMas] El botón no se ve en el screenshot; se usa la búsqueda por texto/coordenadas");
             if (porUiAutomator(driver)) {
                 return;
             }
@@ -70,6 +85,62 @@ public class TocarConoceMas implements Interaction {
             porCoordenadas(driver);
         } finally {
             driver.manage().timeouts().implicitlyWait(IMPLICIT_WAIT_SERENITY_MS, TimeUnit.MILLISECONDS);
+        }
+    }
+
+    /** false si el botón nunca se vio en el screenshot; falla si se tocó y el carrusel no se cerró. */
+    private boolean porImagen(AndroidDriver<?> driver) {
+        for (int intento = 1; intento <= MAX_INTENTOS; intento++) {
+            BufferedImage captura = capturar(driver);
+            int[] centro = BotonRojoEnCaptura.centro(captura);
+            if (centro == null) {
+                return intento > 1; // en un reintento significa que el carrusel ya se cerró
+            }
+            // El screenshot y las coordenadas de Appium pueden tener distinta resolución
+            double escala = (double) driver.manage().window().getSize().getWidth() / captura.getWidth();
+            int x = (int) Math.round(centro[0] * escala);
+            int y = (int) Math.round(centro[1] * escala);
+            System.out.printf("[ConoceMas] Intento %d: tap en (%d,%d)%n", intento, x, y);
+            tocar(driver, x, y);
+
+            if (seCerro(driver)) {
+                System.out.println("[ConoceMas] El carrusel se cerró");
+                return true;
+            }
+        }
+        throw new AssertionError("Se tocó 'Conoce más' " + MAX_INTENTOS
+                + " veces y el carrusel de Escudo sigue en pantalla");
+    }
+
+    private boolean seCerro(AndroidDriver<?> driver) {
+        long limite = System.currentTimeMillis() + ESPERA_CIERRE_MS;
+        while (System.currentTimeMillis() < limite) {
+            pausa(PAUSA_MS);
+            if (BotonRojoEnCaptura.centro(capturar(driver)) == null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static BufferedImage capturar(AndroidDriver<?> driver) {
+        try {
+            return ImageIO.read(new ByteArrayInputStream(driver.getScreenshotAs(OutputType.BYTES)));
+        } catch (IOException e) {
+            throw new IllegalStateException("No se pudo leer el screenshot del dispositivo", e);
+        }
+    }
+
+    @SuppressWarnings("rawtypes")
+    private static void tocar(AndroidDriver<?> driver, int x, int y) {
+        new TouchAction(driver).tap(PointOption.point(x, y)).perform();
+    }
+
+    private static void pausa(long ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
     }
 
@@ -116,7 +187,6 @@ public class TocarConoceMas implements Interaction {
         }
     }
 
-    @SuppressWarnings("rawtypes")
     private void porCoordenadas(AndroidDriver<?> driver) {
         Dimension pantalla = driver.manage().window().getSize();
         int x = pantalla.getWidth() / 2;
@@ -133,6 +203,6 @@ public class TocarConoceMas implements Interaction {
             y = web.getY() + (int) Math.round(web.getHeight() * Y_RELATIVA_EN_WEBVIEW);
         }
 
-        new TouchAction(driver).tap(PointOption.point(x, y)).perform();
+        tocar(driver, x, y);
     }
 }

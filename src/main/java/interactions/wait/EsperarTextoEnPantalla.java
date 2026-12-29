@@ -1,30 +1,21 @@
 package interactions.wait;
 
-import io.appium.java_client.MobileBy;
-import io.appium.java_client.android.AndroidDriver;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Interaction;
 import net.thucydides.core.annotations.Step;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import utils.AndroidObject;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.TimeUnit;
+import utils.PantallaRapida;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
 
 /**
- * Espera a que aparezca en pantalla alguno de los textos indicados (textContains).
+ * Espera a que aparezca en pantalla alguno de los textos indicados (coincidencia parcial).
+ * No importa si la app separa las palabras con espacio normal, U+00A0 o salto de línea.
  * Si no aparece, falla mostrando los textos que SÍ había en pantalla, para saber
  * de inmediato si la app mostró un error, otra pantalla o seguía cargando.
  */
 public class EsperarTextoEnPantalla implements Interaction {
 
     public static final String TEXTO_ENCONTRADO = "TEXTO_ENCONTRADO";
-    private static final long IMPLICIT_WAIT_SERENITY_MS = 10_000;
-    private static final long INTERVALO_MS = 1_000;
 
     private final int timeoutSegundos;
     private final String[] textos;
@@ -41,45 +32,23 @@ public class EsperarTextoEnPantalla implements Interaction {
     @Override
     @Step("{0} espera el resultado en pantalla")
     public <T extends Actor> void performAs(T actor) {
-        AndroidDriver<?> driver = AndroidObject.androidDriver(actor);
-        driver.manage().timeouts().implicitlyWait(0, TimeUnit.MILLISECONDS);
-        try {
-            long limite = System.currentTimeMillis() + timeoutSegundos * 1000L;
-            do {
-                for (String texto : textos) {
-                    if (!driver.findElements(MobileBy.AndroidUIAutomator(
-                            "new UiSelector().textContains(\"" + texto + "\")")).isEmpty()) {
-                        actor.remember(TEXTO_ENCONTRADO, texto);
-                        return;
-                    }
-                }
-                dormir(INTERVALO_MS);
-            } while (System.currentTimeMillis() < limite);
+        PantallaRapida pantalla = PantallaRapida.de(actor);
+        String xml = pantalla.esperar(x -> primeroPresente(x) != null, timeoutSegundos * 1000L);
 
+        if (xml == null) {
             throw new AssertionError("No apareció ninguno de los textos esperados " + String.join(" / ", textos)
-                    + " en " + timeoutSegundos + " s. Textos visibles: " + textosVisibles(driver));
-        } finally {
-            driver.manage().timeouts().implicitlyWait(IMPLICIT_WAIT_SERENITY_MS, TimeUnit.MILLISECONDS);
+                    + " en " + timeoutSegundos + " s. Textos visibles: "
+                    + PantallaRapida.textosVisibles(pantalla.fuente()));
         }
+        actor.remember(TEXTO_ENCONTRADO, primeroPresente(xml));
     }
 
-    private static String textosVisibles(AndroidDriver<?> driver) {
-        List<String> textos = new ArrayList<>();
-        for (WebElement e : driver.findElements(By.xpath("//*[string-length(@text) > 0]"))) {
-            try {
-                textos.add(e.getText().trim());
-            } catch (Exception ignorada) {
-                // elemento obsoleto
+    private String primeroPresente(String xml) {
+        for (String texto : textos) {
+            if (PantallaRapida.contieneTexto(xml, texto)) {
+                return texto;
             }
         }
-        return textos.isEmpty() ? "(ninguno)" : String.join(" | ", textos);
-    }
-
-    private static void dormir(long ms) {
-        try {
-            Thread.sleep(ms);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
+        return null;
     }
 }

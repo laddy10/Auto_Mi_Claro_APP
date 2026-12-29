@@ -46,6 +46,7 @@ public class ReportHooks {
     EstadoPrueba.fallo = false;
     EstadoPrueba.pasoFallido = "";
     EstadoPrueba.descripcionError = ""; // 🔹 limpiar el error del escenario anterior
+    EstadoPrueba.motivoOmision = "";
 
     if (!listenerRegistrado) {
       try {
@@ -76,7 +77,8 @@ public class ReportHooks {
     long segundos = duracionTotal % 60;
     String duracionFormato = minutos + " min " + segundos + " seg";
 
-    String estadoFinal = scenario.isFailed() ? "FAILED" : "PASSED";
+    String estadoFinal =
+            scenario.isFailed() ? "FAILED" : EstadoPrueba.omitido() ? "SKIPPED" : "PASSED";
     String pasoFallido = scenario.isFailed() ? EstadoPrueba.pasoFallido : null;
 
     // 🟢 NUEVO: tag del caso (primero que empiece por @SA, sin el '@'); si no hay, el primero.
@@ -94,18 +96,23 @@ public class ReportHooks {
     }
 
     WordAppium.generarReporte(
-        scenario.getName(),
-        pasosEjecutados.toArray(new String[0]),
-        lineaUsada,
-        duracionFormato,
-        pasoFallido,
-        estadoFinal,
-        idEscenario, // 🟢 NUEVO
-        lineaPlan); // 🟢 NUEVO
+            scenario.getName(),
+            pasosEjecutados.toArray(new String[0]),
+            lineaUsada,
+            duracionFormato,
+            pasoFallido,
+            estadoFinal,
+            idEscenario, // 🟢 NUEVO
+            lineaPlan); // 🟢 NUEVO
 
     System.out.println("══════════════════════════════════════════════════════");
     System.out.println("🏁 Escenario finalizado: " + scenario.getName());
-    System.out.println("   Estado: " + (scenario.isFailed() ? "❌ FAILED" : "✅ PASSED"));
+    String icono =
+            scenario.isFailed() ? "❌ " : EstadoPrueba.omitido() ? "⏭️ " : "✅ ";
+    System.out.println("   Estado: " + icono + estadoFinal);
+    if (EstadoPrueba.omitido()) {
+      System.out.println("   Motivo: " + EstadoPrueba.motivoOmision);
+    }
     System.out.println("   Duración: " + duracionFormato);
     System.out.println("══════════════════════════════════════════════════════\n");
 
@@ -114,6 +121,7 @@ public class ReportHooks {
     EstadoPrueba.fallo = false;
     EstadoPrueba.pasoFallido = "";
     EstadoPrueba.descripcionError = "";
+    EstadoPrueba.motivoOmision = "";
   }
 
   /** Devuelve el tag del caso, sin '@'. Prioriza los que empiezan por SA; si no, el primero. */
