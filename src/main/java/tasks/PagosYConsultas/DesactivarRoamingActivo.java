@@ -5,6 +5,7 @@ import static utils.Constants.*;
 
 import interactions.Click.ClickTextoQueContengaX;
 import interactions.Click.TocarElementoVentanaWebView;
+import interactions.Click.TocarLineaWebView;
 import interactions.Click.TocarSwitchWebView;
 import interactions.wait.EsperarTextoEnPantalla;
 import interactions.wait.WaitFor;
@@ -45,7 +46,7 @@ public class DesactivarRoamingActivo implements Task {
     AndroidObject.scrollCorto2(actor, LINEA_TEXTO + " " + NUMERO_LINEA + " " + ADMINISTRAR);
 
     actor.attemptsTo(
-            ClickTextoQueContengaX.elTextoContiene(NUMERO_LINEA),
+            TocarLineaWebView.conTexto(NUMERO_LINEA),
             WaitForResponse.withText(SERVICIO_ROAMING));
 
     EvidenciaUtils.registrarCaptura(paso3);

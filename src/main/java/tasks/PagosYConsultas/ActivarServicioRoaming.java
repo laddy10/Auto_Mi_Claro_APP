@@ -44,7 +44,7 @@ public class ActivarServicioRoaming implements Task {
     AndroidObject.scrollCorto2(actor, LINEA_TEXTO + " " + NUMERO_LINEA + " " + ADMINISTRAR);
 
     actor.attemptsTo(
-            ClickTextoQueContengaX.elTextoContiene(NUMERO_LINEA),
+            TocarLineaWebView.conTexto(NUMERO_LINEA),
             WaitForResponse.withText(SERVICIO_ROAMING));
 
     EvidenciaUtils.registrarCaptura(paso3);

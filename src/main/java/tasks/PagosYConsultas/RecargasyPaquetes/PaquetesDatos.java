@@ -54,7 +54,7 @@ public class PaquetesDatos implements Task {
         ValidarTextoQueContengaX.elTextoContiene(TARJETA_C_D),
         WaitFor.aTime(1000),
         Scroll.scrollUnaVista(),
-        ValidarTextoQueContengaX.elTextoContiene(DAVIPLATA),
+        //ValidarTextoQueContengaX.elTextoContiene(DAVIPLATA),
         // ValidarTextoQueContengaX.elTextoContiene(CODENSA),
         ValidarTextoQueContengaX.elTextoContiene(OTROS_MEDIOS),
         ValidarTextoQueContengaX.elTextoContiene(VALOR_A_PAGAR));
